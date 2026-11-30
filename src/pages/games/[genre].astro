@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
 import {games,genres} from '../../data/games';
 export function getStaticPaths(){return genres.map(genre=>({params:{genre},props:{genre}}))}
+interface Props {genre:typeof genres[number]}
 const {genre}=Astro.props;
 const names={cricket:'Cricket',simulation:'Simulation',puzzle:'Puzzle',action:'Action',vr:'Virtual Reality'};
 const name=names[genre];
-const titles={cricket:'Explore Cricket Games for Mobile Players from GAMEEST Studio',simulation:'Explore Simulation Games and Driving Titles by GAMEEST Studio',puzzle:'Explore Puzzle Games and Logic Challenges from GAMEEST Studio',action:'Explore Action Games and Zombie Shooting from GAMEEST Studio',vr:'Explore Virtual Reality Games for Meta Quest by GAMEEST Studio'};
+const titles={cricket:'Explore Cricket Games for Mobile Players from GAMEEST Studio',simulation:'Discover Simulation Games and Driving Titles by GAMEEST Team',puzzle:'Explore Puzzle Games and Logic Challenges by GAMEEST Studio',action:'Explore Action Games and Zombie Shooting from GAMEEST Studio',vr:'Explore Virtual Reality Games for Meta Quest by GAMEEST Team'};
 const descriptions={cricket:'Discover cricket games from GAMEEST, explore our mobile cricket catalog and visit official store listings to learn more about each title and its availability.',simulation:'Explore simulation games from GAMEEST, including bus driving and ASMR cleaning experiences. Discover individual titles and find their official store listings.',puzzle:'Discover puzzle games from GAMEEST, explore ring-based challenges and find official store listings for our mobile puzzle titles. Browse the full game catalog.',action:'Explore action games from GAMEEST, discover zombie shooting titles and find official store listings for our games. Browse related virtual reality experiences.',vr:'Discover virtual reality games from GAMEEST for Meta Quest, including action, zombie shooting and football experiences. Explore each title and its store link.'};
 ---
 <Base title={titles[genre]} description={descriptions[genre]}>
