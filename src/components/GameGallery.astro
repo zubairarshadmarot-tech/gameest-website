@@ -1,0 +1,9 @@
+---
+import type {Game} from '../data/games';
+interface Props {game:Game}
+const {game}=Astro.props;
+const assets=import.meta.glob<{default:import('astro').ImageMetadata}>('../assets/games/*/screenshot-*.webp',{eager:true});
+const images=Object.entries(assets).filter(([path])=>path.startsWith('../assets/games/'+game.slug+'/')).sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true})).map(([,module])=>module.default);
+---
+{images.length>0&&<section aria-label={game.name+' screenshots'}><h2>Game screenshots</h2><div class="gallery" tabindex="0" aria-label="Scroll to explore screenshots">{images.map((image,i)=><a href={image.src} aria-label={'Open '+game.name+' screenshot '+(i+1)}><img src={image.src} width={image.width} height={image.height} alt={game.name+' official store screenshot '+(i+1)} loading="lazy" decoding="async"/></a>)}</div></section>}
+<style>.gallery{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 15px}.gallery a{flex:0 0 auto;scroll-snap-align:start;max-width:90%;display:block}.gallery img{display:block;width:auto;height:clamp(180px,40vw,340px);max-width:100%;object-fit:contain;border-radius:12px;background:var(--store-surface)}</style>
