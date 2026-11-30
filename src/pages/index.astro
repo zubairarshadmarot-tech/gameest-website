@@ -1,10 +1,11 @@
 ---
+import FeaturedArtwork from '../components/FeaturedArtwork.astro';
 import Base from '../layouts/Base.astro';
 import GameCard from '../components/GameCard.astro';
 import {games,genres} from '../data/games';
 ---
 <Base title="GAMEEST | Mobile Games, Cricket, Puzzles and VR Experiences" description="Explore GAMEEST mobile and virtual reality games, from cricket and driving simulations to puzzles and zombie action. Discover our catalog and official stores.">
-<section class="store-hero"><p class="store-eyebrow">GAMEEST · GAME DEVELOPMENT & PUBLISHING</p><h1>Discover your next game.</h1><p>From mobile cricket and driving simulations to mind-bending puzzles and virtual reality, explore the worlds created by GAMEEST.</p><div class="store-actions"><a class="store-button" href="/games/">Explore all games</a><a class="store-button store-button--secondary" href="/about/">Meet the studio</a></div></section>
+<section class="store-hero"><div><p class="store-eyebrow">GAMEEST · GAME DEVELOPMENT & PUBLISHING</p><h1>Discover your next game.</h1><p>From mobile cricket and driving simulations to mind-bending puzzles and virtual reality, explore the worlds created by GAMEEST.</p><div class="store-actions"><a class="store-button" href="/games/">Explore all games</a><a class="store-button store-button--secondary" href="/about/">Meet the studio</a></div></div><FeaturedArtwork slugs={games.map(g=>g.slug)} priority/></section>
 <section><h2>Featured games</h2><div class="store-grid">{games.slice(0,5).map(game=><GameCard game={game}/>)}</div></section>
 <section><h2>Explore by genre</h2><div class="store-grid">{genres.map(genre=><a class="panel genre" href={`/games/${genre}/`}>{genre==='vr'?'Virtual reality':genre} games</a>)}</div></section>
 <section><h2>Virtual reality experiences</h2><div class="store-grid">{games.filter(game=>game.genre==='vr').map(game=><GameCard game={game}/>)}</div><p><a href="/games/vr/">Explore all VR games</a></p></section>
