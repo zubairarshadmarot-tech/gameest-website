@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+const url=new URL('/publishing/',Astro.site).href;
+const root=new URL('/',Astro.site).href;
+const schema={'@context':'https://schema.org','@graph':[{'@type':'Service','@id':url+'#service',name:'Game development and publishing',provider:{'@id':root+'#organization'},url,mainEntityOfPage:{'@id':url+'#page'}},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:root},{'@type':'ListItem',position:2,name:'Publishing',item:url}]}]};
+---
+<Base title="Game Publishing and Development Partnerships | GAMEEST Team" description="Explore game development and publishing enquiries with GAMEEST. Discuss mobile and virtual reality projects, distribution needs and new business partnerships.">
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / Publishing</nav>
+<section class="panel"><h1>Game development and publishing partnerships</h1><p>Discuss mobile and virtual reality projects with GAMEEST, a development and publishing studio in Lahore, Pakistan.</p><a href="mailto:hello@gameest.net?subject=Publishing%20enquiry">Discuss your project</a></section>
+<section><h2>Mobile and virtual reality projects</h2><p>Our <a href="/games/">portfolio</a> spans cricket, simulation, puzzles and action. Explore our <a href="/games/vr/">virtual reality games</a> for headset experiences. For a project enquiry, identify the intended audience, target devices, current development stage and core gameplay.</p><h2>Distribution and publishing</h2><p>Discuss your intended distribution channels, application identity, ownership and technical requirements. Store approval is determined by each platform and cannot be guaranteed. Commercial arrangements are evaluated individually.</p><h2>Prepare your enquiry</h2><p>Include a project description, non-confidential demonstration link, known dependencies and expected scope. Do not send passwords, signing keys or confidential source code in an initial email.</p><h2>Contact the studio</h2><p>Email <a href="mailto:hello@gameest.net">hello@gameest.net</a> or learn more <a href="/about/">about GAMEEST</a>.</p></section>
+</Base>
