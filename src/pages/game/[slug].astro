@@ -1,4 +1,5 @@
 ---
+import VisualStory from '../../components/VisualStory.astro';
 import FeaturedArtwork from '../../components/FeaturedArtwork.astro';
 import Base from '../../layouts/Base.astro';
 import GameGallery from '../../components/GameGallery.astro';
@@ -34,7 +35,7 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':['VideoGame',ga
 <section class="store-hero"><div class="hero">{icon&&<img class="game-icon" src={icon.src} width={icon.width} height={icon.height} alt="" decoding="async"/>}<p class="tag">{genre} · {platform}</p><h1>{game.name}</h1><p>{profile.overview}</p>{profile.downloads&&<p><strong>{profile.downloads}</strong> Google Play downloads (store threshold)</p>}<StoreLinks game={game}/></div><FeaturedArtwork slugs={[game.slug]} priority/></section>
 <GameGallery game={game}/>
 {profile.features.length>0&&<section><h2>Gameplay highlights</h2><ul class="grid features">{profile.features.map(feature=><li class="panel">{feature}</li>)}</ul></section>}
-{hasOfficialDetails&&editorial[game.slug]?.map(section=><section class="editorial"><h2>{section.heading}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}{section.heading==='Choosing your next cricket game'&&<p>Compare <a href="/game/world-champions-cricket/">World Champions Cricket Games</a> or browse the <a href="/games/cricket/">cricket game collection</a>.</p>}</section>)}
+{hasOfficialDetails&&editorial[game.slug]?.map((section,index)=><VisualStory heading={section.heading} slugs={[game.slug]} index={index}>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}{section.heading==='Choosing your next cricket game'&&<p>Compare <a href="/game/world-champions-cricket/">World Champions Cricket Games</a> or browse the <a href="/games/cricket/">cricket game collection</a>.</p>}</VisualStory>)}
 <section class="panel"><h2>Availability and game information</h2><dl><dt>Platform</dt><dd>{storeListings(game).map(listing=>platformNames[listing.platform]).join(", ")}</dd><dt>Genre</dt><dd><a href={`/games/${game.genre}/`}>{genre} games</a></dd>{profile.publisher&&<><dt>Listed publisher</dt><dd>{profile.publisher}</dd></>}</dl><p>Visit the official store for current pricing, compatibility and installation information.</p><p><a href="/support/">Player support</a> · <a href="/platforms/">Explore gaming platforms</a></p></section>
 {alternatives.length>0&&<section><h2>{related.length?'Related '+genre+' games':'More games on '+platform}</h2><div class="store-grid">{alternatives.map(g=><GameCard game={g}/>)}</div></section>}
 </Base>
