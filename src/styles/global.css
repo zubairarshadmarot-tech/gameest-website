@@ -45,3 +45,5 @@ main nav[aria-label="Breadcrumb"] a{display:inline-flex;align-items:center;min-h
 .store-button{max-width:100%;text-align:center;white-space:normal}
 .store-card__body h3{font-size:1.125rem}
 @media(max-width:479px){.store-actions{flex-direction:column;align-items:stretch}.store-actions .store-button{width:100%}.store-hero{gap:15px}.store-hero h1{font-size:clamp(1.75rem,8vw,2.25rem)}main section{margin-block:30px}}
+
+@media(min-width:768px){.store-hero:has(.featured-art){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
