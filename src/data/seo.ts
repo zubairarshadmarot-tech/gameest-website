@@ -1,0 +1,1 @@
+export function metadata(titles:string[], descriptions:string[]){const title=titles.find(s=>s.length>=58&&s.length<=60);const description=descriptions.find(s=>s.length>=158&&s.length<=160);if(!title||!description)throw new Error('Metadata must meet editorial length requirements');return {title,description};}

@@ -1,0 +1,61 @@
+name: Cloudflare preview
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gameest-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'develop' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Report branding readiness (preview only)
+        run: node scripts/validate-brand.mjs
+        continue-on-error: true
+      - name: Build and validate
+        run: npm run build
+      - name: Prevent preview indexing
+        run: |
+          sed -i '/^\/\*$/a\  X-Robots-Tag: noindex, nofollow' dist/_headers
+          printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
+      - name: Ensure isolated preview project
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          const base='https://api.cloudflare.com/client/v4/accounts/'+process.env.CF_ACCOUNT+'/pages/projects';
+          const headers={Authorization:'Bearer '+process.env.CF_TOKEN,'Content-Type':'application/json'};
+          let res=await fetch(base+'/gameest',{headers});
+          if(res.status===404){
+            const list=await fetch(base,{headers});
+            const data=await list.json();
+            if(!list.ok||!data.success)throw Error('Cannot list Pages projects: HTTP '+list.status);
+            if(data.result.some(p=>p.name==='gameest'))throw Error('Existing project is inaccessible');
+            res=await fetch(base,{method:'POST',headers,body:JSON.stringify({name:'gameest',production_branch:'main'})});
+          }
+          const result=await res.json();
+          if(!res.ok||!result.success||result.result?.production_branch!=='main')throw Error('Pages project verification failed: HTTP '+res.status);
+          console.log('Pages project verified with main production branch');
+          JS
+      - name: Deploy preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          wranglerVersion: '4.169.1'
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=gameest --branch=develop

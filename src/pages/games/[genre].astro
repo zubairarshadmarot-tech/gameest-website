@@ -1,0 +1,21 @@
+---
+import VisualStory from '../../components/VisualStory.astro';
+import CollectionSchema from '../../components/CollectionSchema.astro';
+import {categoryEditorial} from '../../data/category-editorial';
+import FeaturedArtwork from '../../components/FeaturedArtwork.astro';
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import {games,genres} from '../../data/games';
+export function getStaticPaths(){return genres.map(genre=>({params:{genre},props:{genre}}))}
+interface Props {genre:typeof genres[number]}
+const {genre}=Astro.props;
+const names={cricket:'Cricket',simulation:'Simulation',puzzle:'Puzzle',action:'Action',vr:'Virtual Reality'};
+const name=names[genre];
+const titles={cricket:'Explore Cricket Games for Mobile Players from GAMEEST Studio',simulation:'Discover Simulation Games and Driving Titles by GAMEEST Team',puzzle:'Explore Puzzle Games and Logic Challenges by GAMEEST Studio',action:'Explore Action Games and Zombie Shooting from GAMEEST Studio',vr:'Explore Virtual Reality Games for Meta Quest by GAMEEST Team'};
+const descriptions={cricket:'Discover cricket games from GAMEEST, explore our mobile cricket catalog and visit official store listings to learn more about each title and its availability.',simulation:'Explore simulation games from GAMEEST, including bus driving and ASMR cleaning experiences. Discover individual titles and find their official store listings.',puzzle:'Discover puzzle games from GAMEEST, explore ring-based challenges and find official store listings for our mobile puzzle titles. Browse the full game catalog.',action:'Explore action games from GAMEEST, discover zombie shooting titles and find official store listings for our games. Browse related virtual reality experiences.',vr:'Discover virtual reality games from GAMEEST for Meta Quest, including action, zombie shooting and football experiences. Explore each title and its store link.'};
+---
+<Base title={titles[genre]} description={descriptions[genre]}>
+<CollectionSchema name={name+" games"} genre={genre} games={games.filter(game=>game.genre===genre)}/>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / {name}</nav><h1>{name} games</h1><FeaturedArtwork slugs={games.filter(g=>g.genre===genre).map(g=>g.slug)} priority/><p>Explore the {name.toLowerCase()} game catalog from GAMEEST.</p><h2>Discover {name.toLowerCase()} titles</h2><div class="grid">{games.filter(game=>game.genre===genre).map(game=><GameCard game={game}/>)}</div><div class="visual-editorial">{categoryEditorial[genre].map(([heading,paragraph],index)=><VisualStory heading={heading} slugs={games.filter(g=>g.genre===genre).map(g=>g.slug)} index={index}><p>{paragraph}</p></VisualStory>)}<section><h2>Explore individual game guides</h2><ul>{games.filter(game=>game.genre===genre).map(game=><li><a href={'/game/'+game.slug+'/'}>{game.name}</a></li>)}</ul><p>Browse the <a href="/games/">complete game catalog</a> or compare <a href="/platforms/">distribution platforms</a> before choosing your next game.</p></section></div><h2>Explore other genres</h2><div class="grid">{genres.filter(g=>g!==genre).map(g=><a class="panel" href={`/games/${g}/`}>{names[g]} games</a>)}</div>
+</Base>
+<style>.editorial{max-width:80ch;margin-block:30px}.editorial p{line-height:1.75}</style>

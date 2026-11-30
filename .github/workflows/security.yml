@@ -1,0 +1,32 @@
+name: Dependency security audit
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Record advisory details
+        run: |
+          npm audit --json > audit.json || true
+          node -e 'const a=require("./audit.json");for(const [name,v] of Object.entries(a.vulnerabilities||{}))console.log(JSON.stringify({name,severity:v.severity,range:v.range,via:v.via,fixAvailable:v.fixAvailable}));'
+      - name: Preserve audit report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: audit.json
+      - name: Enforce security threshold
+        run: npm audit --audit-level=high

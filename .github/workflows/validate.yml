@@ -1,0 +1,30 @@
+name: Website validation
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Build and validate
+        run: npm run build
+      - name: Preserve validated website
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameest-dist
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error

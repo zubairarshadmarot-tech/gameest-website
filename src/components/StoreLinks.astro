@@ -1,0 +1,6 @@
+---
+import {storeListings,platformNames,type Game} from '../data/games';
+interface Props {game:Game}
+const {game}=Astro.props;
+---
+<div class="store-actions" aria-label="Official game stores">{storeListings(game).map(listing=><a class="store-button" href={listing.url} rel="noopener noreferrer">View on {platformNames[listing.platform]}</a>)}</div>

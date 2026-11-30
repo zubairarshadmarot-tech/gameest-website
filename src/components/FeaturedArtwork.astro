@@ -1,0 +1,9 @@
+---
+import {games} from '../data/games';
+interface Props {slugs:readonly string[];priority?:boolean}
+const {slugs,priority=false}=Astro.props;
+const assets=import.meta.glob<{default:import('astro').ImageMetadata}>('../assets/games/*/{hero,cover,screenshot-01}.webp',{eager:true});
+const selected=slugs.flatMap(slug=>{const game=games.find(g=>g.slug===slug);const image=['hero','screenshot-01','cover'].map(name=>assets['../assets/games/'+slug+'/'+name+'.webp']?.default).find(Boolean);return game&&image?[{game,image}]:[]})[0];
+---
+{selected&&<a class="featured-art" href={'/game/'+selected.game.slug+'/'}><img src={selected.image.src} width={selected.image.width} height={selected.image.height} alt={selected.game.name+' official game artwork'} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async"/><span>{selected.game.name} →</span></a>}
+<style>.featured-art{position:relative;display:block;min-width:0;border-radius:12px;overflow:hidden;background:var(--store-surface);color:white;text-decoration:none}.featured-art img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}.featured-art span{display:block;padding:15px;background:#171717;font-weight:600}</style>

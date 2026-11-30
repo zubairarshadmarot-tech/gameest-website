@@ -1,0 +1,42 @@
+---
+import VisualStory from '../../components/VisualStory.astro';
+import FeaturedArtwork from '../../components/FeaturedArtwork.astro';
+import Base from '../../layouts/Base.astro';
+import GameGallery from '../../components/GameGallery.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
+import GameCard from '../../components/GameCard.astro';
+import type {Game} from '../../data/games';
+import {games,platformNames,storeListings} from '../../data/games';
+import {profiles} from '../../data/game-profiles';
+import {gameSeo} from '../../data/game-seo';
+import {editorial} from '../../data/game-editorial';
+export function getStaticPaths(){return games.map(game=>({params:{slug:game.slug},props:{game}}))}
+interface Props {game:Game}
+const {game}=Astro.props;
+const profile=profiles[game.slug];
+const icons=import.meta.glob<{default:import('astro').ImageMetadata}>('../../assets/games/*/icon.webp',{eager:true});
+const icon=icons['../../assets/games/'+game.slug+'/icon.webp']?.default;
+const artwork=import.meta.glob<{default:import('astro').ImageMetadata}>('../../assets/games/*/{hero,cover,screenshot-*}.webp',{eager:true});
+const cover=artwork['../../assets/games/'+game.slug+'/hero.webp']?.default??artwork['../../assets/games/'+game.slug+'/cover.webp']?.default;
+const socialImage=cover?{src:cover.src,width:cover.width,height:cover.height,alt:game.name+' official store artwork'}:undefined;
+const screenshots=Object.entries(artwork).filter(([path])=>path.startsWith('../../assets/games/'+game.slug+'/screenshot-')).map(([,image])=>new URL(image.default.src,Astro.site).href);
+const seo=gameSeo[game.slug];
+const hasOfficialDetails=profile.features.length>0;
+const related=games.filter(g=>g.slug!==game.slug&&g.genre===game.genre);
+const alternatives=related.length?related:games.filter(g=>g.slug!==game.slug&&g.platform===game.platform).slice(0,3);
+const genre=game.genre==='vr'?'Virtual reality':game.genre;
+const platform=platformNames[game.platform];
+const url=new URL('/game/'+game.slug+'/',Astro.site).href;
+const schema={'@context':'https://schema.org','@graph':[{'@type':['VideoGame',game.platform==='meta-quest'?'SoftwareApplication':'MobileApplication'], '@id':url+'#game',name:game.name,url,description:profile.overview,genre,applicationCategory:'GameApplication',...(cover?{image:new URL(cover.src,Astro.site).href}:{}),...(screenshots.length?{screenshot:screenshots}:{}),...(game.platform==='android'?{operatingSystem:'Android'}:{}),sameAs:storeListings(game).map(listing=>listing.url),mainEntityOfPage:{'@id':url+'#page'},...(profile.publisher?{publisher:profile.publisher.toLowerCase()==='gameest'?{'@id':new URL('/',Astro.site).href+'#organization'}:{'@type':'Organization',name:profile.publisher}}:{})},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{ '@type':'ListItem',position:1,name:'Home',item:new URL('/',Astro.site).href},{'@type':'ListItem',position:2,name:'Games',item:new URL('/games/',Astro.site).href},{'@type':'ListItem',position:3,name:genre,item:new URL('/games/'+game.genre+'/',Astro.site).href},{'@type':'ListItem',position:4,name:game.name,item:url}]}]};
+---
+<Base {...seo} noindex={!hasOfficialDetails} socialImage={socialImage}>
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+<nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <a href={`/games/${game.genre}/`}>{genre}</a> / <span aria-current="page">{game.name}</span></nav>
+<section class="store-hero"><div class="hero">{icon&&<img class="game-icon" src={icon.src} width={icon.width} height={icon.height} alt="" decoding="async"/>}<p class="tag">{genre} · {platform}</p><h1>{game.name}</h1><p>{profile.overview}</p>{profile.downloads&&<p><strong>{profile.downloads}</strong> Google Play downloads (store threshold)</p>}<StoreLinks game={game}/></div><FeaturedArtwork slugs={[game.slug]} priority/></section>
+<GameGallery game={game}/>
+{profile.features.length>0&&<section><h2>Gameplay highlights</h2><ul class="grid features">{profile.features.map(feature=><li class="panel">{feature}</li>)}</ul></section>}
+{hasOfficialDetails&&editorial[game.slug]?.map((section,index)=><VisualStory heading={section.heading} slugs={[game.slug]} index={index}>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}{section.heading==='Choosing your next cricket game'&&<p>Compare <a href="/game/world-champions-cricket/">World Champions Cricket Games</a> or browse the <a href="/games/cricket/">cricket game collection</a>.</p>}</VisualStory>)}
+<section class="panel"><h2>Availability and game information</h2><dl><dt>Platform</dt><dd>{storeListings(game).map(listing=>platformNames[listing.platform]).join(", ")}</dd><dt>Genre</dt><dd><a href={`/games/${game.genre}/`}>{genre} games</a></dd>{profile.publisher&&<><dt>Listed publisher</dt><dd>{profile.publisher}</dd></>}</dl><p>Visit the official store for current pricing, compatibility and installation information.</p><p><a href="/support/">Player support</a> · <a href="/platforms/">Explore gaming platforms</a></p></section>
+{alternatives.length>0&&<section><h2>{related.length?'Related '+genre+' games':'More games on '+platform}</h2><div class="store-grid">{alternatives.map(g=><GameCard game={g}/>)}</div></section>}
+</Base>
+<style>.game-icon{width:96px;height:96px;object-fit:contain;border-radius:18px}.store-hero:has(.featured-art){grid-template-columns:1fr}@media(min-width:768px){.store-hero:has(:global(.featured-art)){grid-template-columns:1fr 1fr;align-items:center}}.editorial{max-width:80ch}.editorial p{line-height:1.75}section{margin:30px 0}.hero{display:flex;flex-direction:column;gap:15px;align-items:flex-start;padding:clamp(15px,4vw,45px)}.hero>*{margin:0}.hero p{max-width:72ch}.tag{color:var(--brand);text-transform:capitalize}.cta{background:var(--brand);color:#000;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:700}.crumb{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted)}.features{list-style:none;padding:0}dl{display:grid;grid-template-columns:auto 1fr;gap:15px}dd{margin:0}dt{font-weight:700}@media(max-width:479px){.hero .cta{width:100%;padding:12px 15px}dl{grid-template-columns:1fr;gap:8px}dd{margin-bottom:15px}.crumb{gap:8px}.hero h1{font-size:clamp(1.75rem,8vw,2.25rem)}}</style>
