@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import {games,genres} from '../../data/games';
+---
+<Base title="Explore Mobile and Virtual Reality Games by GAMEEST Studio" description="Browse the GAMEEST game catalog to discover cricket, simulation, puzzle, action and virtual reality titles. Explore each game and find its official store link.">
+<h1>Explore all GAMEEST games</h1><p>Find your next mobile or virtual reality experience.</p><nav aria-label="Game genres" class="grid">{genres.map(genre=><a class="panel" href={`/games/${genre}/`}>{genre.toUpperCase()}</a>)}</nav><h2>Game catalog</h2><div class="grid">{games.map(game=><GameCard game={game}/>)}</div>
+</Base>
