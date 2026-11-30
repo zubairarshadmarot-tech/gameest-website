@@ -1,5 +1,6 @@
 ---
 import CollectionSchema from '../../components/CollectionSchema.astro';
+import {categoryEditorial} from '../../data/category-editorial';
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
 import {games,genres} from '../../data/games';
@@ -13,5 +14,6 @@ const descriptions={cricket:'Discover cricket games from GAMEEST, explore our mo
 ---
 <Base title={titles[genre]} description={descriptions[genre]}>
 <CollectionSchema name={name+" games"} genre={genre} games={games.filter(game=>game.genre===genre)}/>
-<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / {name}</nav><h1>{name} games</h1><p>Explore the {name.toLowerCase()} game catalog from GAMEEST.</p><h2>Discover {name.toLowerCase()} titles</h2><div class="grid">{games.filter(game=>game.genre===genre).map(game=><GameCard game={game}/>)}</div><h2>Explore other genres</h2><div class="grid">{genres.filter(g=>g!==genre).map(g=><a class="panel" href={`/games/${g}/`}>{names[g]} games</a>)}</div>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / {name}</nav><h1>{name} games</h1><p>Explore the {name.toLowerCase()} game catalog from GAMEEST.</p><h2>Discover {name.toLowerCase()} titles</h2><div class="grid">{games.filter(game=>game.genre===genre).map(game=><GameCard game={game}/>)}</div><div class="editorial">{categoryEditorial[genre].map(([heading,paragraph])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}<section><h2>Explore individual game guides</h2><ul>{games.filter(game=>game.genre===genre).map(game=><li><a href={'/game/'+game.slug+'/'}>{game.name}</a></li>)}</ul><p>Browse the <a href="/games/">complete game catalog</a> or compare <a href="/platforms/">distribution platforms</a> before choosing your next game.</p></section></div><h2>Explore other genres</h2><div class="grid">{genres.filter(g=>g!==genre).map(g=><a class="panel" href={`/games/${g}/`}>{names[g]} games</a>)}</div>
 </Base>
+<style>.editorial{max-width:80ch;margin-block:30px}.editorial p{line-height:1.75}</style>
