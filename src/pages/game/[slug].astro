@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GameGallery from '../../components/GameGallery.astro';
 import StoreLinks from '../../components/StoreLinks.astro';
 import GameCard from '../../components/GameCard.astro';
 import type {Game} from '../../data/games';
@@ -23,6 +24,7 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':['VideoGame',ga
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
 <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <a href={`/games/${game.genre}/`}>{genre}</a> / <span aria-current="page">{game.name}</span></nav>
 <section class="panel hero"><p class="tag">{genre} · {platform}</p><h1>{game.name}</h1><p>{profile.overview}</p>{profile.downloads&&<p><strong>{profile.downloads}</strong> Google Play downloads (store threshold)</p>}<StoreLinks game={game}/></section>
+<GameGallery game={game}/>
 {profile.features.length>0&&<section><h2>Gameplay highlights</h2><ul class="grid features">{profile.features.map(feature=><li class="panel">{feature}</li>)}</ul></section>}
 {editorial[game.slug]?.map(section=><section class="editorial"><h2>{section.heading}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}{section.heading==='Choosing your next cricket game'&&<p>Compare <a href="/game/world-champions-cricket/">World Champions Cricket Games</a> or browse the <a href="/games/cricket/">cricket game collection</a>.</p>}</section>)}
 <section class="panel"><h2>Availability and game information</h2><dl><dt>Platform</dt><dd>{storeListings(game).map(listing=>platformNames[listing.platform]).join(", ")}</dd><dt>Genre</dt><dd><a href={`/games/${game.genre}/`}>{genre} games</a></dd>{profile.publisher&&<><dt>Listed publisher</dt><dd>{profile.publisher}</dd></>}</dl><p>Visit the official store for current pricing, compatibility and installation information.</p><p><a href="/support/">Player support</a> · <a href="/platforms/">Explore gaming platforms</a></p></section>
