@@ -22,15 +22,11 @@ export const profiles: Record<string,{overview:string;features:string[];publishe
     "source": "https://play.google.com/store/apps/details?id=com.gameest.world.champions.real.cricket.league"
   },
   "escape-rings": {
-    "overview": "Study interlocking rings, locate openings and rotate each piece to discover a path through the puzzle. Progress depends on spatial reasoning and selecting the right sequence of moves.",
-    "features": [
-      "Interlocking 3D rings",
-      "Gap alignment and rotation",
-      "Self-paced logic challenges"
-    ],
-    "publisher": "Gameest",
+    "overview": "Explore Escape Rings: Mind Puzzle through its official Google Play listing.",
+    "features": [],
+    "publisher": "",
     "downloads": null,
-    "source": "https://appsxray.com/app/com.gameest.rotaterings"
+    "source": "https://play.google.com/store/apps/details?id=com.gameest.rotaterings"
   },
   "shooting-zombie": {
     "overview": "Face waves of fictional undead enemies in a 3D first-person shooter. Select equipment, improve your arsenal and work through survival missions as the pressure increases.",
@@ -55,15 +51,11 @@ export const profiles: Record<string,{overview:string;features:string[];publishe
     "source": "https://play.google.com/store/apps/details?id=com.simulator.bus.coach.ultimate"
   },
   "asmr-cleaning": {
-    "overview": "Restore everyday objects through satisfying touch interactions. Wash away dirt, scrub surfaces and enjoy cleaning sound effects as items regain their shine.",
-    "features": [
-      "Touch-based cleaning",
-      "Everyday object restoration",
-      "Cleaning sound effects"
-    ],
-    "publisher": "Gamers Fort",
+    "overview": "Discover ASMR Cleaning Makeover Game through its official Palm Store listing.",
+    "features": [],
+    "publisher": "",
     "downloads": null,
-    "source": "https://chrome-stats.com/d/com.gf.asmr.cleaning.makeover"
+    "source": "https://www.palmplaystore.com/detail/com.gf.asmr.cleaning.makeover"
   },
   "blade-slash-vr": {
     "overview": "Slice incoming targets with virtual blades in a music-driven rhythm challenge. Increasingly intricate patterns put timing and coordination at the center of the experience.",
@@ -101,15 +93,10 @@ export const profiles: Record<string,{overview:string;features:string[];publishe
     "source": "https://www.meta.com/experiences/vr-football-soccer-goalkeeper/23906023399099988/"
   },
   "infected-reality": {
-    "overview": "Enter a fictional outbreak setting in a single-player VR zombie survival shooter with three-dimensional environments and offline play.",
-    "features": [
-      "Fictional outbreak setting",
-      "First-person survival action",
-      "Offline gameplay",
-      "Early Access (indexed listing)"
-    ],
-    "publisher": "Gameest",
+    "overview": "Explore Infected Reality: Zombie Shooting for virtual reality through its official Meta Quest listing.",
+    "features": [],
+    "publisher": "",
     "downloads": null,
-    "source": "https://queststoredb.com/game/infected-reality-zombie-shooting-10086979934745920/"
+    "source": "https://www.meta.com/experiences/10086979934745920/"
   }
 };
