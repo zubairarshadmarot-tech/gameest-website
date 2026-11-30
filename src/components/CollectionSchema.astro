@@ -1,0 +1,11 @@
+---
+import type {Game} from '../data/games';
+interface Props {name:string; games:readonly Game[]; genre?:string}
+const {name,games,genre}=Astro.props;
+const absolute=(path:string)=>new URL(path,Astro.site).href;
+const url=absolute(Astro.url.pathname);
+const crumbs=[{name:'Home',item:absolute('/')},{name:'Games',item:absolute('/games/')}];
+if(genre)crumbs.push({name,item:url});
+const schema={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','@id':url+'#page',url,name,mainEntity:{'@id':url+'#games'},breadcrumb:{'@id':url+'#breadcrumbs'}},{'@type':'ItemList','@id':url+'#games',numberOfItems:games.length,itemListElement:games.map((game,i)=>({'@type':'ListItem',position:i+1,url:absolute('/game/'+game.slug+'/'),name:game.name}))},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:crumbs.map((crumb,i)=>({'@type':'ListItem',position:i+1,...crumb}))}]};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
