@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import {games} from '../../../data/games';
+import {legalRegistry,isLegalApproved} from '../../../data/legal';
+import type {Game} from '../../../data/games';
+export function getStaticPaths(){return games.filter(game=>isLegalApproved(legalRegistry[game.slug])).map(game=>({params:{slug:game.slug},props:{game}}))}
+interface Props {game:Game}
+const {game}=Astro.props;
+const record=legalRegistry[game.slug];
+---
+<Base title="GAMEEST Game Privacy Policy and Personal Data Information Guide" description="Read the GAMEEST game privacy policy for information about personal data, processing purposes, third-party services, retention and your personal privacy rights." noindex={true}>
+<article><h1>{game.name} privacy policy</h1><p>Effective date: {record.effectiveDate}</p><p>Data controller: {record.controller}</p>{record.approvedPolicyText?.split('\n\n').map(paragraph=><p>{paragraph}</p>)}<p>Privacy enquiries: <a href="mailto:hello@gameest.net">hello@gameest.net</a>.</p></article>
+</Base>
