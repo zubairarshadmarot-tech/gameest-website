@@ -1,0 +1,23 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { load } from 'cheerio';
+const errors=[];
+let checked=0;
+async function walk(dir){
+ for(const entry of await readdir(dir,{withFileTypes:true})){
+  const path=join(dir,entry.name);
+  if(entry.isDirectory()){await walk(path);continue;}
+  if(!path.endsWith('.html'))continue;
+  const $=load(await readFile(path,'utf8'));
+  if(path.endsWith('/404.html')||$('meta[name="robots"]').attr('content')?.includes('noindex'))continue;
+  const main=$('main');
+  main.find('nav,header,footer,script,style,aside,article,[data-wordcount-exclude],button,svg,template').remove();
+  const words=main.text().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length??0;
+  checked++;
+  console.log(path+': '+words+' editorial words');
+  if(words<600)errors.push(path+': '+words+' words; minimum 600');
+ }
+}
+await walk('dist');
+if(!checked)errors.push('No indexable pages checked');
+if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
