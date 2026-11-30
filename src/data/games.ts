@@ -81,5 +81,10 @@ export const games = [
   }
 ] as const;
 export const genres = ['cricket','simulation','puzzle','action','vr'] as const;
-export const platformNames: Record<string,string> = {'android':'Google Play','palm-store':'Palm Store','meta-quest':'Meta Quest'};
+export const platformNames: Record<string,string> = {'android':'Google Play','palm-store':'Palm Store','meta-quest':'Meta Quest','ios':'Apple App Store','amazon':'Amazon Appstore'};
 export type Game = typeof games[number];
+
+export type StoreListing={platform:string;url:string};
+const additionalListings:Partial<Record<Game['slug'],readonly StoreListing[]>>={};
+export function storeListings(game:Game):StoreListing[]{return [{platform:game.platform,url:game.url},...(additionalListings[game.slug]??[])];}
+export function gamesOnPlatform(platform:string){return games.filter(game=>storeListings(game).some(listing=>listing.platform===platform));}
