@@ -1,0 +1,5 @@
+---
+const links=[['Games','/games/'],['Platforms','/platforms/'],['About','/about/'],['Publishing','/publishing/'],['Contact','/contact/']];
+---
+<header class="site-header"><div class="container bar"><a class="brand" href="/" aria-label="GAMEEST home">GAME<span>EST</span></a><nav aria-label="Main navigation">{links.map(([label,url])=><a href={url}>{label}</a>)}</nav></div></header>
+<style>.site-header{border-bottom:1px solid var(--border);background:#000}.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:1.8rem;font-weight:900;font-style:italic;text-decoration:none}.brand span{color:var(--brand)}nav{display:flex;flex-wrap:wrap;gap:15px}nav a{text-decoration:none;padding:15px}nav a:hover{color:var(--brand)}</style>
