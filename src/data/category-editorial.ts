@@ -15,6 +15,30 @@ export const categoryEditorial = {
     [
       "Choosing a match format",
       "Quick matches can appeal to players seeking a shorter sporting session, whereas tournaments provide a broader competitive context. World Champions Cricket Games lists both formats. Check the current application for available match lengths, teams and progression requirements. The catalog does not promise licensed competitions or particular international players without supporting information."
+    ],
+    [
+      "Reading a cricket game before installing",
+      "Store screenshots can reveal whether the presentation emphasizes the batting viewpoint, stadium scenery or match information. Look for the actual interface rather than relying exclusively on promotional artwork. A product description can also help distinguish a game with tournament objectives from one designed primarily for individual matches. The two GAMEEST cricket titles have separate package identities, so check the name and publisher when moving between their listings."
+    ],
+    [
+      "Understanding the sporting vocabulary",
+      "An innings is a period in which a side bats, while an over groups deliveries according to the rules of cricket. Runs and wickets provide different measures of match progress. These concepts help explain why a cricket game can involve more than hitting the ball as far as possible. Depending on the available format, a player may need to balance scoring opportunities with the risk of losing a wicket. Consult the game instructions for its particular representation of these rules."
+    ],
+    [
+      "Comparing presentation and controls",
+      "A three-dimensional stadium can provide visual context for a sporting encounter, but presentation alone does not determine whether the controls suit a player. Look at how the interface communicates the delivery, shot selection and match state. Players new to mobile cricket may prefer to learn one interaction at a time. Experienced players may instead compare the available match customization and tournament descriptions. Neither preference requires assuming that one title is objectively better."
+    ],
+    [
+      "Finding the right Android release",
+      "Both cricket entries in this collection link to Google Play. Before installing, review the current device requirements, download size and information about advertisements or purchases. Store download thresholds indicate broad distribution rather than a guarantee of quality or compatibility. If you encounter an issue, note which cricket application you installed, since similarly named products can have different versions and support requirements."
+    ],
+    [
+      "Explore other sports experiences",
+      "Players interested in a different sporting perspective can also visit the virtual reality collection, which includes a football goalkeeping title. That experience requires a compatible headset and uses different interactions from mobile cricket. The wider GAMEEST catalog also includes puzzles and driving simulations for players seeking a change from match-based objectives."
+    ],
+    [
+      "Comparing cricket sessions",
+      "Consider whether you want a short session or a longer competition before selecting a match. The available settings and formats depend on the title. A tournament can give individual match results a broader context, while a quick match can provide an opportunity to become familiar with the interface. Check the current game for its actual options."
     ]
   ],
   "simulation": [
