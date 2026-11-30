@@ -1,0 +1,21 @@
+---
+interface Props {heading?:string; slugs?:readonly string[]; index?:number}
+const {heading,slugs=[],index=0}=Astro.props;
+const assets=import.meta.glob<{default:import('astro').ImageMetadata}>('../assets/games/*/screenshot-*.webp',{eager:true});
+const images=slugs.flatMap(slug=>Object.entries(assets).filter(([path])=>path.startsWith('../assets/games/'+slug+'/')).sort(([a],[b])=>a.localeCompare(b)).map(([,asset])=>asset.default));
+const image=images.length?images[index%images.length]:undefined;
+---
+<section class:list={['visual-story',{'with-media':image,'reverse':index%2===1}]}>
+  {image&&<figure><img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async"/></figure>}
+  <div class="story-copy">{heading&&<h2>{heading}</h2>}<slot/></div>
+</section>
+<style>
+.visual-story{display:grid;gap:0;margin-block:30px;border:1px solid var(--border,#333);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#202020,#141414);min-width:0}
+.story-copy{padding:clamp(20px,4vw,45px);min-width:0}
+.story-copy :global(h2){margin-top:0;line-height:1.2;font-size:clamp(1.35rem,2.5vw,2rem)}
+.story-copy :global(p){line-height:1.75;color:var(--muted,#b3b3b3);max-width:75ch}
+.story-copy :global(p:last-child){margin-bottom:0}
+figure{margin:0;display:flex;align-items:center;justify-content:center;background:#0d0d0d;min-width:0;padding:15px}
+img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px}
+@media(min-width:850px){.with-media{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.reverse figure{order:2}.reverse .story-copy{order:1}}
+</style>
