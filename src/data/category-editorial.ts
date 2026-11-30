@@ -99,6 +99,30 @@ export const categoryEditorial = {
     [
       "A different kind of mobile challenge",
       "Players who enjoy visual logic may prefer this style of game to a sporting match or fictional action scenario. The product guide explains the known mechanics and links to the official Android listing. No specific level count or cognitive improvement claim is made without evidence."
+    ],
+    [
+      "Spatial relationships and visual information",
+      "Spatial reasoning involves understanding how objects relate to one another in space. In an interlocking ring puzzle, the position of an opening matters in relation to the surrounding pieces. Looking at one ring without considering its neighbors may obscure the available movement. Escape Rings uses this recognizable mechanical idea as the basis for its mobile gameplay. The product guide provides a more detailed introduction to its known features."
+    ],
+    [
+      "Recognizing constraints",
+      "A constraint is a condition that limits an available action. In a ring arrangement, another piece may obstruct the path that a ring needs to follow. Identifying the obstruction can be more useful than repeatedly attempting the same movement. Observe which parts of the arrangement change after a rotation and which remain in place. This approach is applicable to many spatial puzzles, although it does not guarantee a particular solution."
+    ],
+    [
+      "Working through a sequence of moves",
+      "Some puzzle arrangements require an intermediate change before the desired result becomes possible. Consider whether moving one piece creates room for another. If the arrangement becomes difficult to interpret, examine the visible openings again rather than assuming that the last move was necessarily wrong. The current application determines whether undo, reset or other assistance options are available; these features are not claimed here without verification."
+    ],
+    [
+      "Choosing a puzzle experience",
+      "Puzzle games vary in their emphasis on timing, language, numbers and spatial relationships. The GAMEEST collection currently focuses on a ring-based visual challenge rather than a word game or arithmetic exercise. Players who prefer mechanical arrangements can use the product screenshots to assess whether the visual presentation appeals to them. The catalog does not claim that the game improves intelligence, memory or other measurable cognitive outcomes."
+    ],
+    [
+      "Installation and other casual experiences",
+      "Escape Rings is associated with an Android listing. Review the official store for current device requirements, advertisements, purchases and age classification. If the listing name changes, verify the package identity before installing. Players who enjoy touch interactions but prefer visible object transformation may also explore ASMR Cleaning Makeover Game in the simulation collection. Those interested in patterns accompanied by music can compare Blade Slash VR, which requires a compatible headset and uses a different interaction model."
+    ],
+    [
+      "Observing the puzzle state",
+      "Distinguish the current arrangement from the intended result. An opening that appears aligned from one viewing angle may still be obstructed by another piece. Use the visual feedback provided by the application to assess whether a movement is possible. The challenge is to interpret the arrangement as a whole rather than treating every ring independently."
     ]
   ],
   "action": [
@@ -117,6 +141,34 @@ export const categoryEditorial = {
     [
       "Content suitability and platform choice",
       "Fictional zombie combat may not suit every player. Review the current store age classification and content descriptors. For headset-based survival experiences, explore the separate virtual reality category; mobile and VR titles have different interaction and compatibility requirements."
+    ],
+    [
+      "Comparing action game presentations",
+      "Action games can differ in camera perspective, objectives and the intensity of their fictional environments. Shooting Zombie Games Offline uses a first-person presentation, according to its product information. Review the official screenshots and content descriptors to understand the style of the game. A familiar genre label does not establish that every title includes identical missions, controls or progression systems."
+    ],
+    [
+      "Learning an unfamiliar interface",
+      "When opening a new game, read the displayed instructions and become familiar with the available settings. A comfortable interface can make it easier to understand the objectives and feedback. If a session ends unexpectedly, distinguish a gameplay result from a technical problem. The application version and device model are useful details when reporting a crash or other malfunction to support."
+    ],
+    [
+      "Understanding virtual progression",
+      "The product description identifies virtual equipment selection and upgrades. Progression systems can provide additional objectives between gameplay sessions, but their exact requirements depend on the release. Review the information shown by the application before making a selection. Do not assume that every virtual item is included with installation or that every upgrade is available without a purchase."
+    ],
+    [
+      "Offline gaming and connectivity",
+      "The product name emphasizes offline play. Installation and software updates still normally require access to the distribution service, and optional features may have their own connectivity requirements. Consult the current Google Play listing for the application's data handling, advertisements and purchase information. Offline availability should not be interpreted as evidence of multiplayer functionality or a guarantee that every service works without a connection."
+    ],
+    [
+      "Mobile action versus virtual reality",
+      "The GAMEEST virtual reality collection includes two separate fictional zombie survival products. VR Graveyard Zombie Army emphasizes a graveyard setting, while Infected Reality uses an outbreak premise. These titles require compatible headset hardware and should not be treated as versions of the Android action game. Players seeking less intense themes can browse the cricket, puzzle or simulation collections. Review each product's age classification independently, particularly when choosing entertainment for younger household members."
+    ],
+    [
+      "Evaluating the mobile experience",
+      "Consider the visual presentation, interface readability and device requirements when choosing an action title. A store trailer may show selected gameplay moments rather than the entire experience. The individual product guide helps identify the title and its documented features, while the current listing provides the latest available distribution information. Check the application's settings for options that suit your device and preferences."
+    ],
+    [
+      "Managing installation and updates",
+      "Check available storage before downloading an application or installing an update. If an update changes the interface, refer to the current in-game guidance. Avoid assuming that an older screenshot represents the latest version. For technical support, identify the exact product and describe the problem without including passwords or payment credentials."
     ]
   ],
   "vr": [
@@ -135,6 +187,34 @@ export const categoryEditorial = {
     [
       "Headset comfort and Early Access",
       "Review the current supported headset models, play positions and comfort classifications before installing. Clear the physical play area, secure controller straps and follow boundary guidance. Several titles have been identified as Early Access, meaning content and performance may change during development. Stop playing if you experience discomfort."
+    ],
+    [
+      "Choosing a headset experience by interaction",
+      "A rhythm game and a goalkeeping game may both involve physical gestures, but their virtual objectives are different. Blade Slash VR connects movement with musical timing and target patterns. The football title instead presents incoming shots and goalkeeping interactions. Compare the available footage and descriptions to decide which activity interests you, and check the current controller requirements before purchasing."
+    ],
+    [
+      "Comparing the survival portfolio",
+      "The two fictional survival titles have distinct settings. VR Graveyard Zombie Army is associated with graveyards and crypts, while Infected Reality is associated with a fictional outbreak. The former describes wave-based survival and equipment progression. Indexed information for the latter emphasizes offline play. These descriptions provide a starting point for comparison, not evidence that their mission structures or movement systems are interchangeable."
+    ],
+    [
+      "Preparing the physical play area",
+      "Headset users should follow the manufacturer's setup and boundary guidance. Clear nearby furniture and other obstacles, secure controller straps and keep other people outside the movement area. A virtual target or football does not require contact with a physical object. Review the supported play positions for the specific game, since a seated option in one application does not establish that another application supports it."
+    ],
+    [
+      "Understanding comfort and release status",
+      "Comfort classifications and age ratings describe different aspects of a virtual experience. Review both before choosing a title. Stop playing if you feel dizzy or uncomfortable. Early Access products may change during development, so older footage may not accurately represent the current version. Check the latest store description and update information when deciding whether to install a game now or wait for further development."
+    ],
+    [
+      "Meta Quest distribution and support",
+      "Each VR product page links to its own Meta Quest listing. Confirm the supported headset models, purchase terms and regional availability on that listing. If a technical problem occurs, record the headset model, application version and circumstances of the issue. Players without a compatible headset can explore the mobile game directory instead, where cricket, driving, cleaning and puzzle titles offer different forms of interaction."
+    ],
+    [
+      "Comparing virtual sports and rhythm",
+      "Goalkeeping and rhythm challenges provide different kinds of feedback. A sports experience emphasizes the relationship between an incoming ball and the player's response, whereas a rhythm experience connects targets with musical patterns. Consider the amount of physical movement involved and whether the available play area meets the requirements of the selected title."
+    ],
+    [
+      "Reviewing headset requirements",
+      "A listing for Meta Quest does not necessarily support every headset generation. Check the specific compatibility information, controller requirements and available storage before installing. If you share a headset, review the manufacturer's age and account guidance as well as the game's content classification."
     ]
   ]
 } as const;
