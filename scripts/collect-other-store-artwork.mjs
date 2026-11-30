@@ -1,6 +1,8 @@
 import {mkdir,writeFile} from 'node:fs/promises';
 import {load} from 'cheerio';
 import sharp from 'sharp';
+import {chromium} from 'playwright';
+const browser=await chromium.launch({headless:true});
 const products={
 'blade-slash-vr':'https://www.meta.com/experiences/25276412038686326/',
 'vr-graveyard':'https://www.meta.com/experiences/23970288332653442/',
@@ -16,7 +18,17 @@ for(const [slug,listing] of Object.entries(products)){
  const final=new URL(response.url),original=new URL(listing);
  const id=original.pathname.split('/').filter(Boolean).at(-1);
  if(final.hostname!==original.hostname||!final.pathname.split('/').includes(id))throw Error('Listing identity not confirmed');
- const $=load(await response.text());
+ let $=load(await response.text());
+ if(!$('meta[property="og:image"]').attr('content')||!$('link[rel=canonical]').attr('href')){
+   const page=await browser.newPage();
+   try{
+     await page.goto(listing,{waitUntil:'domcontentloaded',timeout:30000});
+     await page.waitForSelector('meta[property="og:image"]',{state:'attached',timeout:12000}).catch(()=>{});
+     const rendered=new URL(page.url());
+     if(rendered.hostname!==original.hostname||!rendered.pathname.split('/').includes(id))throw Error('Rendered listing identity not confirmed');
+     $=load(await page.content());
+   }finally{await page.close();}
+ }
  const canonical=$('link[rel=canonical]').attr('href');
  if(!canonical||!new URL(canonical,final).pathname.split('/').includes(id))throw Error('Canonical product identity not confirmed');
  const src=$('meta[property="og:image"]').attr('content');
@@ -32,6 +44,7 @@ for(const [slug,listing] of Object.entries(products)){
  entry.assets.push({name:'cover.webp',source:u.href,width:info.width,height:info.height,bytes:info.size,reviewRequired:true});
  }catch(e){entry.errors.push(e.message);}
 }
+await browser.close();
 await mkdir('other-store-artwork',{recursive:true});
 await writeFile('other-store-artwork/provenance.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
