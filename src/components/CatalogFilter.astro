@@ -1,0 +1,29 @@
+---
+import GameCard from './GameCard.astro';
+import {games,genres,platformNames} from '../data/games';
+---
+<div class="catalog-filter" data-catalog>
+ <div class="filter-controls" hidden data-controls>
+  <label>Search games<input type="search" placeholder="Search by game name" data-search/></label>
+  <label>Genre<select data-genre><option value="">All genres</option>{genres.map(g=><option value={g}>{g==='vr'?'Virtual reality':g}</option>)}</select></label>
+  <label>Platform<select data-platform><option value="">All platforms</option>{Object.entries(platformNames).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
+  <button type="button" class="store-button store-button--secondary" data-reset>Reset filters</button>
+ </div>
+ <p role="status" aria-live="polite" data-status>{games.length} games</p>
+ <div class="store-grid">{games.map(game=><div class="catalog-item" data-item data-name={game.name.toLowerCase()} data-genre={game.genre} data-platform={game.platform}><GameCard game={game}/></div>)}</div>
+ <p hidden data-empty>No matching games. Try another search or reset the filters.</p>
+</div>
+<script>
+ for(const root of document.querySelectorAll<HTMLElement>('[data-catalog]')){
+ const controls=root.querySelector<HTMLElement>('[data-controls]')!;
+ const search=root.querySelector<HTMLInputElement>('[data-search]')!;
+ const genre=root.querySelector<HTMLSelectElement>('[data-genre]')!;
+ const platform=root.querySelector<HTMLSelectElement>('[data-platform]')!;
+ const status=root.querySelector<HTMLElement>('[data-status]')!;
+ const empty=root.querySelector<HTMLElement>('[data-empty]')!;
+ const items=[...root.querySelectorAll<HTMLElement>('[data-item]')];
+ const update=()=>{let count=0;for(const item of items){const match=(item.dataset.name??'').includes(search.value.trim().toLowerCase())&&(!genre.value||item.dataset.genre===genre.value)&&(!platform.value||item.dataset.platform===platform.value);item.hidden=!match;if(match)count++;}status.textContent=count+' '+(count===1?'game':'games');empty.hidden=count!==0;};
+ controls.hidden=false;search.addEventListener('input',update);genre.addEventListener('change',update);platform.addEventListener('change',update);root.querySelector('[data-reset]')?.addEventListener('click',()=>{search.value='';genre.value='';platform.value='';update();search.focus();});
+ }
+</script>
+<style>.filter-controls:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:15px;align-items:end}.filter-controls label{display:grid;gap:8px;font-weight:600}.filter-controls input,.filter-controls select{width:100%;min-height:48px;padding:10px 12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px}.catalog-item:not([hidden]){display:flex;min-width:0}.catalog-item :global(.store-card){width:100%}.catalog-item[hidden]{display:none}</style>
