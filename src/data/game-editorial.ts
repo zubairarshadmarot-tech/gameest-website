@@ -220,5 +220,153 @@ export const editorial: Record<string,{heading:string;paragraphs:string[]}[]> = 
         "Before downloading, verify that the application name and publisher match the intended product. Review the platform's installation guidance and privacy information. If the store is unavailable in your region or on your device, do not assume that an unofficial download is an equivalent release. Browse the GAMEEST simulation collection for other themes, including passenger transport in Euro Bus Simulator Game, or visit the full game directory to compare casual, sports and action experiences."
       ]
     }
+  ],
+  "blade-slash-vr": [
+    {
+      "heading": "Music and movement in virtual reality",
+      "paragraphs": [
+        "Blade Slash VR brings rhythm gaming into a three-dimensional environment where the player's movements become part of the musical challenge. The product description centers on slicing incoming targets with virtual energy blades. Instead of simply pressing a button in time with a soundtrack, the player coordinates physical gestures with the patterns presented in the headset. This combination distinguishes a motion-based rhythm experience from conventional screen-based music games.",
+        "The appeal lies in the relationship between timing, visual recognition and movement. As patterns become more intricate, the player must interpret incoming information while maintaining a sense of rhythm. The soundtrack provides a musical context for the activity, while the targets give the player a visible objective. Check the current store listing for the available music and difficulty options."
+      ]
+    },
+    {
+      "heading": "Learning the rhythm patterns",
+      "paragraphs": [
+        "Start by observing the relationship between the music and the appearance of targets. Familiarity with a pattern can make subsequent attempts easier to understand. Rather than moving as quickly as possible, concentrate on recognizing the timing of the next interaction. Follow the game's instructions for the appropriate direction and type of slicing movement.",
+        "Rhythm games can reward consistency as much as speed. When a sequence becomes difficult, consider whether you are losing track of the beat or struggling to recognize the visual pattern. These are distinct challenges. Practising a comfortable sequence before attempting a more demanding one is a useful general approach, although the exact progression and scoring rules depend on the current release."
+      ]
+    },
+    {
+      "heading": "Controller interaction and physical comfort",
+      "paragraphs": [
+        "The virtual blades are part of a controller-based interaction system. Before beginning, secure the controller wrist straps and check that the surrounding play area is clear. Keep furniture, walls, pets and other people outside the space needed for your movements. Follow the headset's boundary guidance rather than relying exclusively on what is visible in the virtual environment.",
+        "Use comfortable movements and avoid unnecessary force. The virtual target does not require the physical impact associated with striking a real object. If you become tired, dizzy or uncomfortable, stop playing and take a break. A rhythm game is an entertainment activity, not a substitute for a supervised exercise program or a medical treatment."
+      ]
+    },
+    {
+      "heading": "What makes this rhythm title distinct",
+      "paragraphs": [
+        "Blade Slash VR occupies a different part of the GAMEEST virtual reality catalog from the football and zombie survival titles. Its central theme is music and coordinated movement, rather than goalkeeping or fictional combat. Players choosing a headset game can therefore compare the type of interaction they prefer instead of relying only on the visual style of the artwork.",
+        "People who enjoy pattern recognition may also find the mobile puzzle collection interesting. Escape Rings uses spatial relationships and deliberate rotations rather than musical timing, offering a contrasting form of challenge. Both experiences involve interpreting visual information, but their controls, objectives and platforms are different."
+      ]
+    },
+    {
+      "heading": "Choosing the correct Meta Quest release",
+      "paragraphs": [
+        "Use the official Meta Quest store link to confirm the current supported headsets, controller requirements, play positions, comfort information and purchase terms. These details can change with software updates. Check the product name and publisher before completing a transaction, particularly when comparing similarly named rhythm titles.",
+        "Before launching the game, make sure the headset software is up to date and that the controllers have sufficient charge. Review the available accessibility and audio settings in the application. A comfortable listening level is especially important in a music-centered experience. If you need help with installation or a technical problem, consult the store's support resources and provide your headset model and application version when reporting the issue."
+      ]
+    }
+  ],
+  "vr-graveyard": [
+    {
+      "heading": "Atmospheric graveyard survival",
+      "paragraphs": [
+        "VR Graveyard Zombie Army combines a fictional undead survival theme with graveyard and crypt environments. Its setting gives the action a horror-inspired identity that distinguishes it from a generic arena shooter. The product description refers to successive zombie waves and virtual equipment progression, placing the player within a recurring survival challenge rather than a conventional sports or puzzle experience.",
+        "Virtual reality changes how a fictional environment is perceived because the headset presents the scene around the player. The graveyard theme uses this spatial presentation to establish atmosphere. Players considering the title should review the official footage and content classification to determine whether its horror imagery and intensity are appropriate for their preferences."
+      ]
+    },
+    {
+      "heading": "Understanding wave-based gameplay",
+      "paragraphs": [
+        "A wave-based game organizes its challenges around successive groups of virtual opponents. The structure can create a recognizable sense of progression as one stage gives way to the next. In VR Graveyard Zombie Army, the survival theme provides the context for this sequence. The exact number of waves, available objectives and completion conditions should be checked in the installed game.",
+        "When learning the interface, focus first on understanding the instructions and the information displayed during a session. Familiarize yourself with the available controls and any comfort options. If you do not complete a challenge, review the objective and consider whether you understood the interface. This is a useful general approach to learning an unfamiliar game without assuming particular mission rules."
+      ]
+    },
+    {
+      "heading": "Virtual equipment and progression",
+      "paragraphs": [
+        "The store description identifies equipment upgrades as part of the experience. In an entertainment game, progression systems can provide additional goals beyond completing an individual challenge. The available equipment, unlock conditions and costs are determined by the current version of the application.",
+        "Review the information provided by the game's progression interface before selecting an upgrade. If the title includes optional purchases, distinguish virtual rewards from transactions involving real money. The catalog does not promise that particular equipment is available immediately or that every upgrade can be earned through the same method. Refer to the application and official store for current details."
+      ]
+    },
+    {
+      "heading": "Early Access and player expectations",
+      "paragraphs": [
+        "The earlier store research identifies this title as an Early Access release. Early Access generally means that a product is available while development may still be ongoing. Features, balancing, performance and content can change as updates are released. This designation is important when deciding whether to purchase a game or wait for a later version.",
+        "Check the current store description and update history before making a purchase. If you encounter a problem, a useful report includes the headset model, software version and a clear description of the issue. Avoid assuming that a feature shown in older footage remains unchanged. The current release and developer announcements are the most relevant references."
+      ]
+    },
+    {
+      "heading": "Comfort and comparing VR action titles",
+      "paragraphs": [
+        "Horror-themed virtual reality can feel more intense than viewing similar imagery on a conventional screen. Review the platform's age classification and comfort information, and stop if you experience discomfort. Set up the headset boundary correctly, secure the controllers and keep the surrounding physical space clear. Follow the manufacturer's guidance for safe headset use.",
+        "Players interested in another fictional survival setting can compare Infected Reality, which emphasizes an outbreak theme. The two titles are separate products, so their objectives and progression should not be treated as interchangeable. Those who prefer a less intense virtual experience can explore Blade Slash VR or VR Football Soccer Goalkeeper. Use each official store listing to compare current availability, supported devices and content descriptions before choosing a game."
+      ]
+    }
+  ],
+  "vr-football": [
+    {
+      "heading": "Football from the goalkeeper's perspective",
+      "paragraphs": [
+        "VR Football Soccer Goalkeeper focuses on the role of the player defending the goal. Unlike a full-team football simulation, the product description emphasizes responding to incoming shots through catching, blocking and deflecting the ball. This gives the experience a specific sporting identity centered on goalkeeping rather than team management or outfield play.",
+        "The virtual reality format places the player within the goalkeeping scenario. Changing shot directions and progressive challenges provide the context for the interaction. For football fans, the familiar objective of preventing a goal offers an accessible starting point. The exact scoring system and available challenge formats should be reviewed in the current game interface."
+      ]
+    },
+    {
+      "heading": "Reading ball trajectories",
+      "paragraphs": [
+        "In football, goalkeepers pay attention to the direction and movement of an approaching ball. A virtual goalkeeping challenge draws on this recognizable sporting concept. Observe the incoming trajectory and follow the game's instructions for responding with the controllers. Different shots may require different movements depending on the way the application implements its interactions.",
+        "A useful way to become familiar with a new sports game is to concentrate on recognizing the visual cues before trying to improve your results. Notice how the virtual ball responds to your movements and how the interface communicates a successful save. These observations can help you understand the game without assuming that it reproduces every aspect of real-world ball physics."
+      ]
+    },
+    {
+      "heading": "Catches, blocks and deflections",
+      "paragraphs": [
+        "Catching and deflecting a football are different outcomes in the sport. A catch brings the ball under control, whereas a deflection changes its path away from the goal. The product listing describes these types of interaction as part of the goalkeeping experience. Follow the current instructions to understand how the virtual hands and controllers represent them.",
+        "The distinction is useful when evaluating the title against other football games. A player who enjoys direct goalkeeping interactions may prefer this focused experience to a game built around passing, formation selection or managing an entire team. The catalog does not claim that those broader football systems are included in this release."
+      ]
+    },
+    {
+      "heading": "Progressive challenges and comfortable movement",
+      "paragraphs": [
+        "The listing describes increasingly demanding challenges and changing shot directions. As you become familiar with the controls, observe which types of virtual interaction you find easier or more difficult. Use the available settings and instructions to select a comfortable experience rather than attempting movements that exceed your physical space or ability.",
+        "Virtual goalkeeping does not require diving into furniture or jumping toward a real wall. Establish a clear play area, secure the controller straps and follow the headset's boundary warnings. Stop if you feel uncomfortable or fatigued. This entertainment title should not be represented as a validated football coaching system or a substitute for supervised sporting practice."
+      ]
+    },
+    {
+      "heading": "Meta Quest availability and Early Access",
+      "paragraphs": [
+        "Earlier research identifies VR Football Soccer Goalkeeper as an Early Access title. This means the current product may evolve, and players should check the latest description for changes to gameplay, compatibility and available features. Review the official Meta Quest listing for supported play positions, controller requirements, age classification and purchase terms.",
+        "Football fans who prefer mobile sports gaming can also explore the GAMEEST cricket collection, including World Champions Cricket Games. These products represent different sports and platforms, but both provide recognizable sporting challenges. For another motion-centered headset experience, consider Blade Slash VR, where music rather than ball trajectories provides the main context. Compare the official descriptions to choose the style of interaction that suits your interests."
+      ]
+    }
+  ],
+  "infected-reality": [
+    {
+      "heading": "A fictional outbreak in virtual reality",
+      "paragraphs": [
+        "Infected Reality: Zombie Shooting is a virtual reality action title associated with a fictional virus outbreak and undead survival. Indexed product information describes first-person gameplay, three-dimensional environments and offline play. The outbreak theme establishes a narrative context for the fictional action without implying that the game represents real infectious diseases or emergency response procedures.",
+        "The first-person presentation distinguishes this type of experience from action games viewed from a distant camera. In a headset, the player perceives the virtual surroundings from within the scene. Prospective players should review the official footage and content descriptors to understand the atmosphere and intensity before purchasing or installing the application."
+      ]
+    },
+    {
+      "heading": "Exploring the survival game interface",
+      "paragraphs": [
+        "When starting a new virtual reality game, become familiar with the instructions, available controls and comfort settings before concentrating on completing objectives. Different headset applications implement movement and interaction in different ways. The current version of Infected Reality is the appropriate reference for its exact control layout and available options.",
+        "Pay attention to the information the interface provides about the current objective. If a session ends before you complete it, consider whether the instructions were clear and whether the controls were comfortable. Learning an unfamiliar interface is part of the experience. The catalog does not specify mission counts, enemy varieties or detailed progression rules because these have not been independently confirmed."
+      ]
+    },
+    {
+      "heading": "Offline play and single-player expectations",
+      "paragraphs": [
+        "Indexed product information identifies offline gameplay as a feature of Infected Reality. This can be relevant to players who prefer a self-contained experience rather than an online competitive session. However, offline gameplay does not necessarily eliminate the need for a connection when purchasing, installing, updating or accessing optional platform services.",
+        "Check the current store listing for the supported play mode and connectivity requirements. Do not assume that offline availability implies local multiplayer, cross-platform support or a particular account policy. These are separate product characteristics. The live store description and the developer's current instructions should take precedence over older catalog records."
+      ]
+    },
+    {
+      "heading": "How Infected Reality differs from VR Graveyard",
+      "paragraphs": [
+        "The GAMEEST portfolio contains more than one virtual reality title centered on fictional undead survival. Infected Reality uses an outbreak premise, whereas VR Graveyard Zombie Army is described through graveyard and crypt settings, successive waves and equipment progression. These differences provide a useful starting point when comparing the products.",
+        "Players should compare the actual footage, descriptions and current feature lists rather than assume that one title is an expanded edition of the other. Each has its own store listing and product identity. If you prefer a different genre entirely, the virtual reality collection also includes rhythm gaming and football goalkeeping, which emphasize other forms of interaction."
+      ]
+    },
+    {
+      "heading": "Early Access, comfort and installation",
+      "paragraphs": [
+        "The earlier indexed listing identifies Infected Reality as Early Access. Features and performance may therefore change during development. Review the current Meta Quest listing for supported devices, play positions, comfort classification, age rating and purchase information. Where details differ from older third-party records, rely on the current official listing.",
+        "Before playing, establish a clear physical boundary and follow the headset manufacturer's safety guidance. Fictional horror imagery and immersive movement may be uncomfortable for some players. Take breaks and stop if you experience dizziness or discomfort. If a technical issue occurs, record the headset model, application version and circumstances of the problem when contacting support. Players who prefer a conventional mobile screen can compare Shooting Zombie Games Offline, a separate Android title with its own gameplay and compatibility requirements."
+      ]
+    }
   ]
 };
