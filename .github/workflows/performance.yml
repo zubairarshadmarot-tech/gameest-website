@@ -1,0 +1,44 @@
+name: Lighthouse performance audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Run mobile Lighthouse
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/gameest-preview.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
+          mkdir -p lighthouse-reports
+          for route in / /games/ /game/real-world-cricket/ /games/vr/; do
+            name=$(echo "$route" | tr '/' '-' )
+            npx --yes lighthouse "http://127.0.0.1:4321$route" --chrome-flags="--headless --no-sandbox" --output=json --output-path="lighthouse-reports/${name}.json" --quiet
+          done
+          node --input-type=module <<'JS'
+          import {readdir,readFile} from 'node:fs/promises';
+          let failed=false;
+          for(const file of await readdir('lighthouse-reports')){
+            const report=JSON.parse(await readFile('lighthouse-reports/'+file,'utf8'));
+            const scores=Object.fromEntries(Object.entries(report.categories).map(([k,v])=>[k,v.score]));
+            console.log(report.requestedUrl,JSON.stringify(scores));
+            for(const key of ['performance','accessibility','best-practices','seo'])if((scores[key]??0)<0.9)failed=true;
+          }
+          if(failed)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-lighthouse-reports
+          path: lighthouse-reports/
