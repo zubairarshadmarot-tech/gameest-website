@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
+import type {Game} from '../../data/games';
 import {games,platformNames} from '../../data/games';
 import {profiles} from '../../data/game-profiles';
 import {gameSeo} from '../../data/game-seo';
 import {editorial} from '../../data/game-editorial';
 export function getStaticPaths(){return games.map(game=>({params:{slug:game.slug},props:{game}}))}
+interface Props {game:Game}
 const {game}=Astro.props;
 const profile=profiles[game.slug];
 const seo=gameSeo[game.slug];
@@ -14,7 +16,7 @@ const alternatives=related.length?related:games.filter(g=>g.slug!==game.slug&&g.
 const genre=game.genre==='vr'?'Virtual reality':game.genre;
 const platform=platformNames[game.platform];
 const url=new URL('/game/'+game.slug+'/',Astro.site).href;
-const schema={'@context':'https://schema.org','@graph':[{'@type':['VideoGame','SoftwareApplication'], '@id':url+'#game',name:game.name,url,description:profile.overview,genre,applicationCategory:'GameApplication',...(game.platform==='android'?{operatingSystem:'Android'}:{}),sameAs:game.url,publisher:{'@type':'Organization',name:profile.publisher}},{'@type':'BreadcrumbList',itemListElement:[{ '@type':'ListItem',position:1,name:'Home',item:new URL('/',Astro.site).href},{'@type':'ListItem',position:2,name:'Games',item:new URL('/games/',Astro.site).href},{'@type':'ListItem',position:3,name:genre,item:new URL('/games/'+game.genre+'/',Astro.site).href},{'@type':'ListItem',position:4,name:game.name,item:url}]}]};
+const schema={'@context':'https://schema.org','@graph':[{'@type':['VideoGame',game.platform==='meta-quest'?'SoftwareApplication':'MobileApplication'], '@id':url+'#game',name:game.name,url,description:profile.overview,genre,applicationCategory:'GameApplication',...(game.platform==='android'?{operatingSystem:'Android'}:{}),sameAs:game.url,mainEntityOfPage:{'@id':url+'#page'},publisher:profile.publisher.toLowerCase()==='gameest'?{'@id':new URL('/',Astro.site).href+'#organization'}:{'@type':'Organization',name:profile.publisher}},{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{ '@type':'ListItem',position:1,name:'Home',item:new URL('/',Astro.site).href},{'@type':'ListItem',position:2,name:'Games',item:new URL('/games/',Astro.site).href},{'@type':'ListItem',position:3,name:genre,item:new URL('/games/'+game.genre+'/',Astro.site).href},{'@type':'ListItem',position:4,name:game.name,item:url}]}]};
 ---
 <Base {...seo}>
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
