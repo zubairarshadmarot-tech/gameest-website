@@ -66,43 +66,50 @@ export const profiles: Record<string,{overview:string;features:string[];publishe
     "source": "https://chrome-stats.com/d/com.gf.asmr.cleaning.makeover"
   },
   "blade-slash-vr": {
-    "overview": "Explore a rhythm-focused virtual reality title from GAMEEST. Visit its Meta Quest listing for the latest gameplay information and compatibility details.",
+    "overview": "Slice incoming targets with virtual blades in a music-driven rhythm challenge. Increasingly intricate patterns put timing and coordination at the center of the experience.",
     "features": [
-      "VR rhythm genre"
+      "Music-driven target slicing",
+      "Progressively faster patterns",
+      "Single-player controller gameplay"
     ],
     "publisher": "Gameest",
     "downloads": null,
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest"
+    "source": "https://www.meta.com/en-gb/experiences/blade-slash-vr/25276412038686326/"
   },
   "vr-graveyard": {
-    "overview": "Discover a zombie-themed action and survival game for Meta Quest. Consult the official store for gameplay footage and current headset requirements.",
+    "overview": "Explore a moonlit graveyard survival setting with successive waves of fictional undead enemies, equipment progression and atmospheric environments.",
     "features": [
-      "VR action",
-      "Zombie survival",
-      "Shooter genre"
+      "Graveyards and crypts",
+      "Zombie wave survival",
+      "Virtual equipment progression",
+      "Early Access"
     ],
     "publisher": "Gameest",
     "downloads": null,
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest"
+    "source": "https://www.meta.com/experiences/vr-graveyard-zombie-army/23970288332653442/"
   },
   "vr-football": {
-    "overview": "Experience a virtual reality sports title centered on football goalkeeping. Explore the official Meta Quest listing for gameplay and device requirements.",
+    "overview": "Take the goalkeeper's position in a dedicated VR football challenge. Respond to changing shot trajectories with saves, catches and deflections as difficulty increases.",
     "features": [
-      "Virtual reality sports",
-      "Football goalkeeping theme"
+      "Goalkeeping-only gameplay",
+      "Variable shot directions",
+      "Progressive challenges",
+      "Early Access"
     ],
     "publisher": "Gameest",
     "downloads": null,
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest"
+    "source": "https://www.meta.com/experiences/vr-football-soccer-goalkeeper/23906023399099988/"
   },
   "infected-reality": {
-    "overview": "Explore a zombie-themed virtual reality shooter in the GAMEEST catalog. Its store listing is the destination for current gameplay details, pricing and compatibility.",
+    "overview": "Enter a fictional outbreak setting in a single-player VR zombie survival shooter with three-dimensional environments and offline play.",
     "features": [
-      "VR shooting",
-      "Action and survival genre"
+      "Fictional outbreak setting",
+      "First-person survival action",
+      "Offline gameplay",
+      "Early Access (indexed listing)"
     ],
     "publisher": "Gameest",
     "downloads": null,
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest"
+    "source": "https://queststoredb.com/game/infected-reality-zombie-shooting-10086979934745920/"
   }
 };
