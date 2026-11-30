@@ -1,4 +1,5 @@
 ---
+import {platformEditorial} from '../../data/platform-editorial';
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
 import {games} from '../../data/games';
@@ -14,7 +15,9 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':'BreadcrumbList
 <Base title={platform.title} description={platform.description} noindex={items.length===0}>
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/platforms/">Platforms</a> / {platform.name}</nav>
-<h1>GAMEEST games on {platform.name}</h1><p>{platform.focus}. Explore the product information and distribution links currently available in our catalog.</p>
-<section><h2>Available catalog listings</h2>{items.length?<div class="grid">{items.map(game=><GameCard game={game}/>)}</div>:<p>Individual product links for this platform have not yet been confirmed in our website catalog. Browse <a href="/games/">all games</a> for currently documented listings.</p>}</section>
+<section class="store-hero"><div><p class="store-eyebrow">{platform.focus}</p><h1>GAMEEST games on {platform.name}</h1><p>Explore the product information and distribution links currently available in our catalog.</p><div class="store-actions"><a class="store-button" href="#catalog">Explore available games</a></div></div></section>
+<section id="catalog"><h2>Available catalog listings</h2>{items.length?<div class="store-grid">{items.map(game=><GameCard game={game}/>)}</div>:<p>Individual product links for this platform have not yet been confirmed in our website catalog. Browse <a href="/games/">all games</a> for currently documented listings.</p>}</section>
 <section><h2>Installation and compatibility</h2><p>Check the individual store listing for device requirements, availability, age classification and current purchase terms. Use the official distribution link associated with the exact product.</p><h2>Player assistance</h2><p>Visit <a href="/support/">player support</a> for help identifying your game or reporting technical issues.</p><h2>Other distribution platforms</h2><ul>{platforms.filter(p=>p.slug!==platform.slug).map(p=><li><a href={'/platforms/'+p.slug+'/'}>{p.name}</a></li>)}</ul></section>
+<div class="editorial">{(platformEditorial[platform.slug]??[]).map(([heading,paragraph])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}<p>Explore <a href="/games/">all games</a> or visit <a href="/support/">player support</a>.</p></div>
 </Base>
+<style>.editorial{max-width:80ch}</style>
