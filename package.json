@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && npm run validate:content && npm run validate:schema",
+    "build": "astro check && astro build && npm run validate:content && npm run validate:schema && npm run validate:release",
     "preview": "astro preview",
     "validate:content": "node scripts/validate-content.mjs",
-    "validate:schema": "node scripts/validate-schema.mjs"
+    "validate:schema": "node scripts/validate-schema.mjs",
+    "validate:release": "node scripts/validate-release.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",
