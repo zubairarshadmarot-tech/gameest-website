@@ -1,4 +1,5 @@
 ---
+import VisualStory from '../../components/VisualStory.astro';
 import {platformEditorial} from '../../data/platform-editorial';
 import FeaturedArtwork from '../../components/FeaturedArtwork.astro';
 import Base from '../../layouts/Base.astro';
@@ -19,6 +20,6 @@ const schema={'@context':'https://schema.org','@graph':[{'@type':'BreadcrumbList
 <section class="store-hero"><div><p class="store-eyebrow">{platform.focus}</p><h1>GAMEEST games on {platform.name}</h1><p>Explore the product information and distribution links currently available in our catalog.</p><div class="store-actions"><a class="store-button" href="#catalog">Explore available games</a></div></div><FeaturedArtwork slugs={items.map(g=>g.slug)} priority/></section>
 <section id="catalog"><h2>Available catalog listings</h2>{items.length?<div class="store-grid">{items.map(game=><GameCard game={game}/>)}</div>:<p>Individual product links for this platform have not yet been confirmed in our website catalog. Browse <a href="/games/">all games</a> for currently documented listings.</p>}</section>
 <section><h2>Installation and compatibility</h2><p>Check the individual store listing for device requirements, availability, age classification and current purchase terms. Use the official distribution link associated with the exact product.</p><h2>Player assistance</h2><p>Visit <a href="/support/">player support</a> for help identifying your game or reporting technical issues.</p><h2>Other distribution platforms</h2><ul>{platforms.filter(p=>p.slug!==platform.slug).map(p=><li><a href={'/platforms/'+p.slug+'/'}>{p.name}</a></li>)}</ul></section>
-<div class="editorial">{(platformEditorial[platform.slug]??[]).map(([heading,paragraph])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}<p>Explore <a href="/games/">all games</a> or visit <a href="/support/">player support</a>.</p></div>
+<div class="editorial">{(platformEditorial[platform.slug]??[]).map(([heading,paragraph],index)=><VisualStory heading={heading} slugs={items.map(g=>g.slug)} index={index}><p>{paragraph}</p></VisualStory>)}<p>Explore <a href="/games/">all games</a> or visit <a href="/support/">player support</a>.</p></div>
 </Base>
-<style>.editorial{max-width:80ch}</style>
+<style>.editorial{width:100%;margin-block:30px}</style>
