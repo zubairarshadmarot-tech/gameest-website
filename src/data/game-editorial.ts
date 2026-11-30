@@ -109,5 +109,116 @@ export const editorial: Record<string,{heading:string;paragraphs:string[]}[]> = 
         "Before installing, review the current store information about advertisements, purchases, privacy and age suitability. If you encounter a technical issue, record the application version and device model when contacting support. For more titles with different mechanics, browse the GAMEEST game directory and compare the official descriptions. The best choice depends on whether you enjoy spatial problem-solving, sporting competition, driving challenges or immersive virtual reality experiences."
       ]
     }
+  ],
+  "euro-bus-simulator": [
+    {
+      "heading": "Passenger transport and coach driving",
+      "paragraphs": [
+        "Euro Bus Simulator Game focuses on the everyday challenge of driving a passenger vehicle between destinations. The Google Play description identifies city streets, highways, mountain scenery and passenger drop-offs as elements of the experience. Unlike a racing game, where the principal objective is often finishing ahead of competitors, a transport simulation emphasizes the journey and the responsibilities associated with operating a larger vehicle.",
+        "A coach occupies more road space than a typical passenger car. Its length changes the way a driver approaches corners, junctions and parking areas. These differences provide useful context when learning a bus simulation. The game represents transport as an entertainment experience, rather than a professional driving qualification or an accurate reproduction of every road regulation."
+      ]
+    },
+    {
+      "heading": "Learning to handle a virtual bus",
+      "paragraphs": [
+        "Begin by becoming familiar with the steering, acceleration and braking inputs available in the current game interface. Small, deliberate adjustments can be easier to manage than abrupt changes of direction. Observe how the virtual vehicle responds when approaching a corner or slowing down near a destination. The exact handling model depends on the application, so use its own instructions as your primary reference.",
+        "When navigating a bend, consider the space occupied by the whole vehicle rather than focusing exclusively on its front end. In a bus driving challenge, positioning can matter as much as speed. Allow yourself time to understand the controls before attempting more demanding routes. A useful practice routine is to concentrate on smooth movement first and then work on completing the objectives presented by the game."
+      ]
+    },
+    {
+      "heading": "City roads, highways and mountain environments",
+      "paragraphs": [
+        "The listed environments offer different contexts for passenger transport. City driving is associated with junctions, traffic and frequent changes in direction, while highway journeys generally involve longer stretches of road. Mountain scenery introduces a contrasting visual setting. The available routes and their exact objectives should be checked within the installed release.",
+        "Approach each route by paying attention to the surroundings and the instructions on screen. In a transport game, arriving at the appropriate destination can be more important than maintaining a high speed. Where traffic is represented, observe the movement of other vehicles and plan your approach accordingly. These are general simulation playing tips rather than claims about specific traffic systems or advanced vehicle physics."
+      ]
+    },
+    {
+      "heading": "Parking and passenger drop-off challenges",
+      "paragraphs": [
+        "Parking a bus is a different kind of challenge from travelling along an open road. It requires awareness of the available space and the direction in which the vehicle is moving. The official listing mentions parking challenges and passenger transportation, making these relevant parts of the game's identity. Follow the indicated destination and use the controls provided to complete the current objective.",
+        "Try to make your final approach at a manageable pace. If the vehicle is poorly aligned, reassess its position rather than relying on repeated abrupt movements. Learning to judge the virtual vehicle's dimensions can help make parking challenges more understandable. The game also lists multiple buses and driving levels, although the current selection and progression requirements may change with updates."
+      ]
+    },
+    {
+      "heading": "Offline play and Android availability",
+      "paragraphs": [
+        "Euro Bus Simulator Game is described as an offline single-player simulation. Check the current Google Play listing for any connectivity requirements associated with installation, advertisements, updates or optional services. Offline gameplay does not necessarily mean every application feature operates without a connection.",
+        "The public store download threshold recorded during the earlier catalog review was one million or more. Use the official store link to confirm the current developer information, device compatibility, age rating and installation requirements. Players who enjoy vehicle-based challenges can explore the simulation category for other experiences. Those who prefer a different pace may enjoy the spatial challenges in Escape Rings or the sporting decisions in World Champions Cricket Games. Compare each title independently because their controls and objectives differ."
+      ]
+    }
+  ],
+  "shooting-zombie": [
+    {
+      "heading": "A fictional zombie survival experience",
+      "paragraphs": [
+        "Shooting Zombie Games Offline is an Android action title built around first-person combat against fictional undead enemies. The store description identifies zombie waves, survival missions and weapon upgrades as elements of the experience. Its first-person presentation places the player close to the on-screen action, distinguishing it from games that present the character from an overhead or distant third-person viewpoint.",
+        "Zombie games often create tension through the contrast between temporary moments of relief and renewed pressure from enemies. In this title, the survival theme provides a recognizable context for the missions described by the publisher. Players interested in action gaming can use the official screenshots and current description to evaluate the visual style and decide whether the content is suitable for them."
+      ]
+    },
+    {
+      "heading": "Understanding the first-person game interface",
+      "paragraphs": [
+        "Before concentrating on mission completion, become familiar with the controls and information presented on screen. First-person games commonly require players to coordinate their view with other actions, but the exact control layout and available settings vary between applications. Follow the instructions in the installed game rather than assuming that controls from another shooter will work in the same way.",
+        "If the interface provides sensitivity or accessibility options, review them to find a comfortable configuration. A useful approach to learning any action game is to practise one control at a time and observe the resulting feedback. This can make the experience easier to understand without requiring the player to master every aspect of the interface immediately."
+      ]
+    },
+    {
+      "heading": "Survival missions and progression",
+      "paragraphs": [
+        "The mission structure gives the zombie theme a purpose beyond its visual presentation. The official description refers to waves of enemies and survival objectives. Review the objective displayed by the game at the beginning of a mission so that you understand what constitutes completion. Do not assume that every mission has the same rules, duration or requirements.",
+        "Progression in an action game can provide a sense of accomplishment as players become more familiar with the interface and objectives. When a mission ends unsuccessfully, consider whether you understood the instructions and whether the controls were comfortable to use. The current release is the appropriate source for exact mission counts, difficulty settings, rewards and progression rules; these details have not been independently confirmed for this catalog entry."
+      ]
+    },
+    {
+      "heading": "Equipment selection and game upgrades",
+      "paragraphs": [
+        "The store listing describes weapon selection and upgrades as part of the fictional gameplay. These are virtual game systems, and their available options, costs and unlock requirements should be reviewed in the application itself. The catalog does not claim that any particular item is available from the beginning or that upgrades can be obtained without purchases.",
+        "Players who prefer progression systems may find it useful to compare the information presented by the game's equipment interface before making an in-game selection. Check whether an option uses earned game currency or involves a real-money transaction. Where purchases are available, review the store's payment controls and avoid spending without understanding the terms."
+      ]
+    },
+    {
+      "heading": "Offline availability and content suitability",
+      "paragraphs": [
+        "The product title emphasizes offline gaming. However, installation, updates and optional services may still require an internet connection. Consult the current Google Play listing for the latest requirements and information about advertisements, purchases and data handling. The public download threshold recorded during the earlier store review was fifty thousand or more.",
+        "Because this game contains fictional zombie combat, prospective players should review the current age classification and content descriptors before installing. Parents and guardians can use the platform's available family controls when evaluating suitability. Players seeking a less intense experience can browse the puzzle or simulation categories instead. Those interested in immersive action can compare the separate virtual reality catalog, including VR Graveyard Zombie Army and Infected Reality, without assuming that these headset titles share the Android game's controls, missions or progression systems."
+      ]
+    }
+  ],
+  "asmr-cleaning": [
+    {
+      "heading": "Everyday object restoration as a game",
+      "paragraphs": [
+        "ASMR Cleaning Makeover Game takes a familiar household activity and presents it as a touch-based mobile experience. Indexed product information describes washing, scrubbing and cleaning objects, accompanied by sound effects. The central theme is transformation: a surface begins in a visibly untidy state and the player interacts with it to produce a cleaner appearance.",
+        "This style of simulation differs from games built around competitive scoring or sporting results. Its appeal lies in the visible relationship between an interaction and the resulting change. Players who enjoy observing gradual transformations may find the cleaning theme appealing. The precise objects, tools and stages available in the current release should be checked through its store listing and gameplay interface."
+      ]
+    },
+    {
+      "heading": "Touch interactions and visual feedback",
+      "paragraphs": [
+        "Touch-based cleaning games use the screen as the primary point of interaction. The indexed description of this title refers to scrubbing and washing, which provide a recognizable context for learning the available gestures. Begin by observing the instructions and the response of the object when you interact with it. Different tools or surfaces may require different actions if the game provides them.",
+        "Visual feedback is an important part of a restoration experience. Changes in the appearance of a surface can help the player understand the effect of an action. Rather than assuming that every object follows an identical process, pay attention to the current objective and the cues presented by the interface. The catalog does not specify particular gesture combinations or completion thresholds because these have not been verified."
+      ]
+    },
+    {
+      "heading": "Cleaning sounds and the ASMR theme",
+      "paragraphs": [
+        "ASMR stands for autonomous sensory meridian response, a term used to describe a sensory experience reported by some people in response to particular sounds or other stimuli. In entertainment, the term is often associated with gentle, repetitive audio and close attention to everyday activities. The indexed description of this game identifies cleaning sound effects as part of its presentation.",
+        "Individual responses to sound differ considerably. Some players enjoy repetitive washing or scrubbing audio, while others prefer to play with the sound reduced or muted. Use a comfortable volume and check the available audio controls in the application. The ASMR label describes the game's entertainment theme; it does not establish a medical benefit, a treatment for anxiety or a guaranteed relaxation effect."
+      ]
+    },
+    {
+      "heading": "Choosing a comfortable playing experience",
+      "paragraphs": [
+        "A cleaning simulation can appeal to players who prefer an activity centered on visible progress rather than a fast competitive encounter. Take time to examine the object and follow the current instructions. If a task is unfamiliar, observe how the game responds to a small interaction before continuing. This approach can help players understand the mechanics without relying on assumptions about real-world cleaning procedures.",
+        "The game is not a guide to cleaning actual household materials. Real surfaces may require particular products and precautions that are not represented in an entertainment simulation. Treat the washing and restoration actions as virtual activities. If you enjoy the theme but want a more analytical challenge, Escape Rings offers a contrasting approach based on the orientation of interlocking pieces rather than the appearance of a restored object."
+      ]
+    },
+    {
+      "heading": "Finding the product and comparing casual games",
+      "paragraphs": [
+        "The catalog links to the Palm Store listing associated with the package com.gf.asmr.cleaning.makeover. Earlier indexed information identifies Gamers Fort as the publisher. The direct listing was not accessible during the earlier review, so current compatibility, pricing, advertisements and available features need confirmation from the live store or the developer.",
+        "Before downloading, verify that the application name and publisher match the intended product. Review the platform's installation guidance and privacy information. If the store is unavailable in your region or on your device, do not assume that an unofficial download is an equivalent release. Browse the GAMEEST simulation collection for other themes, including passenger transport in Euro Bus Simulator Game, or visit the full game directory to compare casual, sports and action experiences."
+      ]
+    }
   ]
 };
