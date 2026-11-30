@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+import {platforms} from '../../data/platforms';
+---
+<Base title="Explore GAMEEST Game Distribution Platforms and Store Links" description="Discover the distribution platforms used by GAMEEST for mobile and virtual reality games. Browse platform guides and find confirmed official game store links."><h1>Game distribution platforms</h1><p>Explore the distribution channels associated with GAMEEST mobile and virtual reality games.</p><section><h2>Explore by platform</h2><div class="grid">{platforms.map(p=><article class="panel"><h3><a href={'/platforms/'+p.slug+'/'}>{p.name}</a></h3><p>{p.focus}</p></article>)}</div></section><p>Browse the <a href="/games/">complete game catalog</a> or visit <a href="/support/">player support</a>.</p></Base>
