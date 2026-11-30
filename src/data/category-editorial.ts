@@ -57,6 +57,30 @@ export const categoryEditorial = {
     [
       "Choosing a simulation",
       "Consider whether you prefer navigating an environment or interacting with individual objects. Review the controls, objectives and distribution platform for each title. Entertainment simulations are not professional training systems or instructions for performing the represented activities in real life."
+    ],
+    [
+      "What to look for in a driving simulation",
+      "A passenger vehicle differs from a racing car in its size and the purpose of its journey. In a transport simulation, reaching a destination and completing the displayed objective may be more relevant than speed. Euro Bus Simulator Game lists multiple buses and driving levels. Review its product page and store screenshots to understand the presentation, then consult the installed application for exact route objectives and control options."
+    ],
+    [
+      "Road environments and parking",
+      "City streets, highways and mountain scenery provide different visual contexts for coach driving. Junctions and parking areas can require more attention to the space around the vehicle than an open stretch of road. When learning a virtual driving interface, observe the response to steering and braking before attempting more demanding objectives. These general observations do not establish that the application reproduces real traffic regulations or professional vehicle physics."
+    ],
+    [
+      "Understanding restoration gameplay",
+      "Object restoration offers a different form of feedback. Instead of measuring progress by distance traveled, a cleaning game can communicate the effect of an interaction through changes in a surface's appearance. The ASMR Cleaning Makeover Game description identifies washing and scrubbing as central themes. Check the current application for the objects and tools actually available, rather than assuming that every household cleaning activity is represented."
+    ],
+    [
+      "Audio and interaction preferences",
+      "The ASMR label is associated with sensory responses to particular sounds, although not everyone experiences those responses. Cleaning audio may be enjoyable to some players and distracting to others. Choose a comfortable listening volume and review the application's available sound settings. Touch-based interactions and vehicle controls also place different demands on the player, making the two simulation products useful alternatives rather than direct substitutes."
+    ],
+    [
+      "Distribution and installation",
+      "The bus game is listed on Google Play, while the cleaning game in this catalog links to Palm Store. Check the current listing and publisher identity before downloading. The two distribution channels may have different regional availability and installation procedures. If a listing cannot be accessed, consult player support rather than assuming that an unrelated download is the same product. For another touch-based experience, consider the puzzle collection, where the objective centers on the arrangement of pieces rather than surface restoration."
+    ],
+    [
+      "Compare objectives before choosing",
+      "A useful comparison starts with the activity you want to perform. Transport objectives involve moving through an environment, while restoration objectives involve interacting with a particular object. Consider how each game communicates progress and whether the controls shown in its store screenshots suit your preferences. Review the individual product guides for the features associated with each title."
     ]
   ],
   "puzzle": [
