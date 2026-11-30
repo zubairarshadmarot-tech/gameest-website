@@ -1,0 +1,42 @@
+name: Production deployment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gameest-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Security gate
+        run: npm audit --audit-level=high
+      - name: Approved branding gate
+        run: node scripts/validate-brand.mjs
+      - name: Build and validate
+        run: npm run build
+      - name: Browser checks
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/gameest-preview.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
+          node scripts/audit-responsive.mjs
+      - name: Deploy production
+        uses: cloudflare/wrangler-action@v3
+        with:
+          wranglerVersion: '4.169.1'
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=gameest --branch=main
