@@ -4,5 +4,5 @@ import {platformNames} from '../data/games';
 interface Props {game:Game}
 const {game}=Astro.props;
 ---
-<article class="panel"><p class="tag">{platformNames[game.platform]}</p><h3><a href={`/game/${game.slug}/`}>{game.name}</a></h3><p>{game.summary}</p><a href={`/game/${game.slug}/`}>Explore {game.name}</a></article>
+<article data-wordcount-exclude class="panel"><p class="tag">{platformNames[game.platform]}</p><h3><a href={`/game/${game.slug}/`}>{game.name}</a></h3><p>{game.summary}</p><a href={`/game/${game.slug}/`}>Explore {game.name}</a></article>
 <style>.tag{color:var(--brand);font-size:.875rem}h3 a{text-decoration:none}article{display:flex;flex-direction:column;gap:15px}article>*{margin:0}article>a{margin-top:auto;color:var(--brand)}</style>
