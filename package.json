@@ -12,7 +12,7 @@
     "validate:release": "node scripts/validate-release.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0",
+    "astro": "7.4.13",
     "@astrojs/sitemap": "^3.2.0",
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.7.0",
