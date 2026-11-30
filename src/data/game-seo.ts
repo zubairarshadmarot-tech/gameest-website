@@ -9,7 +9,7 @@ export const gameSeo: Record<string,{title:string;description:string}> = {
   },
   "escape-rings": {
     "title": "Escape Rings: Mind Puzzle for Android | GAMEEST Game Catalog",
-    "description": "Rotate interlocking rings, align hidden gaps and solve spatial logic challenges in Escape Rings: Mind Puzzle. Discover the game and its official store listing."
+    "description": "Explore Escape Rings: Mind Puzzle in the GAMEEST mobile game catalog. Visit its official Google Play listing for current game details and device requirements."
   },
   "shooting-zombie": {
     "title": "Shooting Zombie Games Offline for Android | GAMEEST Studio",
@@ -21,7 +21,7 @@ export const gameSeo: Record<string,{title:string;description:string}> = {
   },
   "asmr-cleaning": {
     "title": "ASMR Cleaning Makeover Game for Mobile | GAMEEST Portfolio",
-    "description": "Discover ASMR Cleaning Makeover Game, with touch-based cleaning, object restoration and satisfying sound effects. Explore the game and its Palm Store listing."
+    "description": "Explore ASMR Cleaning Makeover Game in the GAMEEST mobile game catalog. Visit its official Palm Store listing for current game details and device requirements."
   },
   "blade-slash-vr": {
     "title": "Blade Slash VR Rhythm Game for Meta Quest | GAMEEST Studio",
@@ -37,6 +37,6 @@ export const gameSeo: Record<string,{title:string;description:string}> = {
   },
   "infected-reality": {
     "title": "Infected Reality: Zombie Shooting VR Game | GAMEEST Studio",
-    "description": "Explore Infected Reality: Zombie Shooting, a virtual reality action and survival title. Discover its genre and visit Meta Quest for the latest gameplay details."
+    "description": "Discover Infected Reality: Zombie Shooting in the GAMEEST virtual reality catalog. Visit its official Meta Quest listing for game details and headset support."
   }
 };
