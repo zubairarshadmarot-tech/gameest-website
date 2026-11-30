@@ -36,6 +36,16 @@ jobs:
           const records=await get('/zones/'+process.env.CF_ZONE+'/dns_records?per_page=100');
           console.log('DNS record types:',JSON.stringify(records.reduce((a,r)=>(a[r.type]=(a[r.type]||0)+1,a),{})));
           console.log('Web records:',JSON.stringify(records.filter(r=>['gameest.net','www.gameest.net'].includes(r.name)&&['A','AAAA','CNAME'].includes(r.type)).map(r=>({name:r.name,type:r.type,proxied:r.proxied,pagesTarget:r.content==='gameest.pages.dev'}))));
+          for(const [label,path] of [
+            ['User token verification','/user/tokens/verify'],
+            ['Account token verification','/accounts/'+process.env.CF_ACCOUNT+'/tokens/verify'],
+            ['Pages project list','/accounts/'+process.env.CF_ACCOUNT+'/pages/projects']
+          ]){
+            try{
+              const result=await get(path);
+              console.log(label+': authorized',label==='Pages project list'?JSON.stringify({gameestPresent:Array.isArray(result)&&result.some(p=>p.name==='gameest')}):JSON.stringify({status:result.status}));
+            }catch(e){console.log(label+': '+e.message);}
+          }
           const project=await get('/accounts/'+process.env.CF_ACCOUNT+'/pages/projects/gameest');
           console.log('Pages production branch:',project.production_branch);
           const domains=await get('/accounts/'+process.env.CF_ACCOUNT+'/pages/projects/gameest/domains');
