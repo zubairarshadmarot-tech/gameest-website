@@ -2,12 +2,12 @@
 import {platformEditorial} from '../../data/platform-editorial';
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
-import {games} from '../../data/games';
+import {gamesOnPlatform} from '../../data/games';
 import {platforms} from '../../data/platforms';
 export function getStaticPaths(){return platforms.map(platform=>({params:{slug:platform.slug},props:{platform}}))}
 interface Props {platform:typeof platforms[number]}
 const {platform}=Astro.props;
-const items=games.filter(game=>game.platform===platform.slug);
+const items=gamesOnPlatform(platform.slug);
 const root=new URL('/',Astro.site).href;
 const url=new URL('/platforms/'+platform.slug+'/',Astro.site).href;
 const schema={'@context':'https://schema.org','@graph':[{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:root},{'@type':'ListItem',position:2,name:'Platforms',item:root+'platforms/'},{'@type':'ListItem',position:3,name:platform.name,item:url}]},...(items.length?[{'@type':'ItemList','@id':url+'#games',numberOfItems:items.length,itemListElement:items.map((game,i)=>({'@type':'ListItem',position:i+1,name:game.name,url:root+'game/'+game.slug+'/',item:{'@id':root+'game/'+game.slug+'/#game'}}))}]:[])]};
