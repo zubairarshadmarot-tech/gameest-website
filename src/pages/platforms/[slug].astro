@@ -11,7 +11,7 @@ const root=new URL('/',Astro.site).href;
 const url=new URL('/platforms/'+platform.slug+'/',Astro.site).href;
 const schema={'@context':'https://schema.org','@graph':[{'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:root},{'@type':'ListItem',position:2,name:'Platforms',item:root+'platforms/'},{'@type':'ListItem',position:3,name:platform.name,item:url}]},...(items.length?[{'@type':'ItemList','@id':url+'#games',numberOfItems:items.length,itemListElement:items.map((game,i)=>({'@type':'ListItem',position:i+1,name:game.name,url:root+'game/'+game.slug+'/',item:{'@id':root+'game/'+game.slug+'/#game'}}))}]:[])]};
 ---
-<Base title={platform.title} description={platform.description}>
+<Base title={platform.title} description={platform.description} noindex={items.length===0}>
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/platforms/">Platforms</a> / {platform.name}</nav>
 <h1>GAMEEST games on {platform.name}</h1><p>{platform.focus}. Explore the product information and distribution links currently available in our catalog.</p>
