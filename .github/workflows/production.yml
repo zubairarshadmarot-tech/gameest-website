@@ -1,6 +1,11 @@
 name: Production deployment
 on:
   workflow_dispatch:
+    inputs:
+      upload_only:
+        description: 'Prepare validated production artifact without Cloudflare API deployment'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -54,7 +59,15 @@ jobs:
           }
           if(failed)process.exitCode=1;
           JS
+      - name: Preserve production release
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameest-production-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
       - name: Deploy production
+        if: ${{ !inputs.upload_only }}
         uses: cloudflare/wrangler-action@v3
         with:
           wranglerVersion: '4.169.1'
