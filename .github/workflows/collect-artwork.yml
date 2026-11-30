@@ -1,0 +1,27 @@
+name: Official store artwork collection
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/collect-play-artwork.mjs'
+      - '.github/workflows/collect-artwork.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false sharp cheerio
+      - run: node scripts/collect-play-artwork.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-play-artwork-review
+          path: collected-artwork/
+          retention-days: 14
