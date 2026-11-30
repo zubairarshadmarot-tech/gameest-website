@@ -14,8 +14,10 @@ const siteId=root+'#website';
 const favicons=import.meta.glob<string>('../assets/brand/favicon-*.webp',{eager:true,query:'?url',import:'default'});
 const collection=path==='/games/'||path.startsWith('/games/');
 const game=/^\/game\/[^/]+\/$/.test(path);
-const pageType=collection?'CollectionPage':path==='/about/'?'AboutPage':path==='/contact/'?'ContactPage':'WebPage';
-const graph:Record<string,unknown>[]=[{'@type':'WebSite','@id':siteId,url:root,name:'GAMEEST',publisher:{'@id':orgId},inLanguage:'en'},{'@type':pageType,'@id':canonical.href+'#page',url:canonical.href,name:title,description,isPartOf:{'@id':siteId},publisher:{'@id':orgId},inLanguage:'en',...(game?{mainEntity:{'@id':canonical.href+'#game'},breadcrumb:{'@id':canonical.href+'#breadcrumbs'}}:{}),...(collection?{mainEntity:{'@id':canonical.href+'#games'},breadcrumb:{'@id':canonical.href+'#breadcrumbs'}}:{})}];
+const platformDirectory=path==='/platforms/';
+const platformCollection=path.startsWith('/platforms/')&&!platformDirectory&&!noindex;
+const pageType=collection||platformDirectory||platformCollection?'CollectionPage':path==='/about/'?'AboutPage':path==='/contact/'?'ContactPage':'WebPage';
+const graph:Record<string,unknown>[]=[{'@type':'WebSite','@id':siteId,url:root,name:'GAMEEST',publisher:{'@id':orgId},inLanguage:'en'},{'@type':pageType,'@id':canonical.href+'#page',url:canonical.href,name:title,description,isPartOf:{'@id':siteId},publisher:{'@id':orgId},inLanguage:'en',...(game?{mainEntity:{'@id':canonical.href+'#game'},breadcrumb:{'@id':canonical.href+'#breadcrumbs'}}:{}),...(platformDirectory?{mainEntity:{'@id':canonical.href+'#platforms'},breadcrumb:{'@id':canonical.href+'#breadcrumbs'}}:{}),...((collection||platformCollection)?{mainEntity:{'@id':canonical.href+'#games'},breadcrumb:{'@id':canonical.href+'#breadcrumbs'}}:{})}];
 if(path==='/'||path==='/about/')graph.push({'@type':'Organization','@id':orgId,name:'GAMEEST',url:root,email:'hello@gameest.net',address:{'@type':'PostalAddress',streetAddress:'269 E Johar Town',addressLocality:'Lahore',addressRegion:'Punjab',addressCountry:'PK'}});
 const globalSchema={'@context':'https://schema.org','@graph':graph};
 ---
