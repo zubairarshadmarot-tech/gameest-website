@@ -1,10 +1,8 @@
 export const vrResearch = {
   "blade-slash-vr": {
-    "releaseMonth": "2026-01",
-    "genre": "Rhythm",
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest",
-    "sourceType": "third-party catalog",
-    "editorialStatus": "awaiting developer verification",
+    "source": "https://www.meta.com/experiences/25276412038686326/",
+    "sourceType": "owner-approved official store URL",
+    "editorialStatus": "official details pending retrieval",
     "questions": [
       "Track list and rhythm mechanics",
       "Scoring and difficulty",
@@ -13,11 +11,9 @@ export const vrResearch = {
     ]
   },
   "vr-graveyard": {
-    "releaseMonth": "2025-08",
-    "genre": "Action, shooter, survival",
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest",
-    "sourceType": "third-party catalog",
-    "editorialStatus": "awaiting developer verification",
+    "source": "https://www.meta.com/experiences/23970288332653442/",
+    "sourceType": "owner-approved official store URL",
+    "editorialStatus": "official details pending retrieval",
     "questions": [
       "Graveyard environments",
       "Mission structure and enemy progression",
@@ -26,11 +22,9 @@ export const vrResearch = {
     ]
   },
   "vr-football": {
-    "releaseMonth": "2025-08",
-    "genre": "Sports",
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest",
-    "sourceType": "third-party catalog",
-    "editorialStatus": "awaiting developer verification",
+    "source": "https://www.meta.com/experiences/23906023399099988/",
+    "sourceType": "owner-approved official store URL",
+    "editorialStatus": "official details pending retrieval",
     "questions": [
       "Goalkeeping interaction mechanics",
       "Shot challenges and scoring",
@@ -39,11 +33,9 @@ export const vrResearch = {
     ]
   },
   "infected-reality": {
-    "releaseMonth": "2025-07",
-    "genre": "Action, shooter, survival",
-    "source": "https://queststoredb.com/all_apps/?developer_or_publisher=Gameest",
-    "sourceType": "third-party catalog",
-    "editorialStatus": "awaiting developer verification",
+    "source": "https://www.meta.com/experiences/10086979934745920/",
+    "sourceType": "owner-approved official store URL",
+    "editorialStatus": "official details pending retrieval",
     "questions": [
       "Setting and mission objectives",
       "Progression and enemy types",
